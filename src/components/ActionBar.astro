@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '../data/site';
+---
+<div class="action-bar" role="region" aria-label="Quick contact">
+  <a href={`tel:${site.phone.tel}`} class="ab ab--call"><Icon name="phone" /><span>Call</span></a>
+  <a href={whatsappLink()} class="ab ab--wa" target="_blank" rel="noopener"><Icon name="chat" /><span>WhatsApp</span></a>
+  <a href={site.google.mapsUrl} class="ab ab--map" target="_blank" rel="noopener"><Icon name="pin" /><span>Directions</span></a>
+</div>
+<style>
+  .action-bar { position: fixed; inset: auto 0 0 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--line); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px rgb(0 0 0 / 0.08); }
+  .ab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.55rem 0 0.65rem; text-decoration: none; font-weight: 700; font-size: 0.82rem; background: #fff; color: var(--teal-900); }
+  .ab :global(svg) { width: 22px; height: 22px; }
+  .ab--call { background: var(--teal-700); color: #fff; }
+  .ab--wa { background: var(--wa); color: #fff; }
+  @media (min-width: 860px) { .action-bar { display: none; } }
+</style>

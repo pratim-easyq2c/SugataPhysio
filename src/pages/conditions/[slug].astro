@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { conditions, videosFor, regionOf, conditionsIn } from '../../lib/content';
+import { site, whatsappLink } from '../../data/site';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return conditions.map((c) => ({ params: { slug: c.slug }, props: { condition: c } }));
+}
+const { condition: c } = Astro.props;
+const vids = videosFor(c.slug);
+const groups = [
+  { lang: 'bn', label: 'বাংলা · In Bengali', items: vids.filter((v) => v.lang === 'bn') },
+  { lang: 'hi', label: 'हिन्दी · In Hindi', items: vids.filter((v) => v.lang === 'hi') },
+].filter((g) => g.items.length);
+const region = regionOf(c);
+const related = conditionsIn(c.region).filter((x) => x.slug !== c.slug);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: c.name,
+  about: { '@type': 'MedicalCondition', name: c.name, ...(c.aka ? { alternateName: c.aka } : {}) },
+  audience: 'Patient', inLanguage: 'en-IN',
+};
+---
+<Base title={`${c.name}: physiotherapy in Barasat`} description={`${c.summary} Physiotherapy for ${c.name.toLowerCase()} at ${site.clinic.name}, Barasat, with exercise videos in Bengali and Hindi.`} jsonLd={ld}>
+  <section class="section top">
+    <div class="container">
+      <p class="breadcrumb"><a href={url('/conditions/')}>Conditions</a> › <a href={url(`/conditions/#${region.id}`)}>{region.name}</a></p>
+      <div class="layout">
+        <article>
+          <h1>{c.name}</h1>
+          {c.aka && <p class="aka">{c.aka}</p>}
+          <p class="lead">{c.summary}</p>
+
+          <h2>How physiotherapy helps</h2>
+          <ul class="check-list">{c.helps.map((h) => <li>{h}</li>)}</ul>
+
+          <h2>Treatments used at the clinic</h2>
+          <ul class="tag-list">{c.treatments.map((t) => <li>{t}</li>)}</ul>
+          <p class="small muted note">Your treatment plan is decided after an assessment. Not every method suits every patient.</p>
+
+          <h2>Watch: exercise & treatment videos</h2>
+          {groups.map((g) => (
+            <>
+              {groups.length > 1 && <h3 class="lang-h">{g.label} <span class="muted small">({g.items.length})</span></h3>}
+              <div class="grid vids">{g.items.map((v) => <VideoCard video={v} />)}</div>
+            </>
+          ))}
+
+          <div class="notice">
+            <h3>See a doctor urgently if you have</h3>
+            <ul>{c.redFlags.map((f) => <li>{f}</li>)}</ul>
+          </div>
+        </article>
+
+        <aside>
+          <div class="card cta">
+            <h2>Book an assessment</h2>
+            <p class="small">{site.practitioner.name}, {site.practitioner.qualification}<br />{site.clinic.street}, Barasat</p>
+            <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call {site.phone.display}</a>
+            <a class="btn btn--wa" href={whatsappLink(`Hello, I would like an appointment for ${c.name.toLowerCase()}.`)} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+          </div>
+          {related.length > 0 && (
+            <div class="card related">
+              <h3>Also in {region.name}</h3>
+              <ul>{related.map((r) => <li><a href={url(`/conditions/${r.slug}/`)}>{r.name}</a></li>)}</ul>
+            </div>
+          )}
+        </aside>
+      </div>
+      <p class="small muted disclaimer">This page is general information, not a diagnosis. Please consult a qualified professional about your own condition.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .top { padding-top: 2rem; }
+  .layout { display: grid; gap: 2.5rem; }
+  @media (min-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr) 320px; } aside { position: sticky; top: 92px; align-self: start; } }
+  .aka { font-style: italic; color: var(--ink-soft); margin-top: -.4rem; }
+  article h2 { margin-top: 2.2rem; font-size: 1.5rem; }
+  .note { margin-top: .6rem; }
+  .lang-h { font-family: var(--font); font-size: 1rem; margin: 1.2rem 0 .7rem; color: var(--teal-700); }
+  .vids { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-bottom: 2rem; }
+  aside { display: grid; gap: 1rem; }
+  .cta { display: grid; gap: .7rem; background: var(--teal-50); border-color: var(--teal-100); }
+  .cta h2 { font-size: 1.35rem; margin: 0; }
+  .related ul { padding-left: 1.1rem; margin: 0; } .related li { margin-bottom: .35rem; }
+  .disclaimer { margin-top: 2.5rem; }
+</style>

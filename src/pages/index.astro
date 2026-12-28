@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { site, whatsappLink, fullAddress } from '../data/site';
+import { regions, conditionsIn, videoCountIn, topVideos, videos, totalViews, firstVideoYear, conditionBySlug } from '../lib/content';
+import { url } from '../lib/url';
+import heroImg from '../assets/photos/sugata-namaste-welcome.jpg';
+import portraitImg from '../assets/photos/sugata-portrait.jpg';
+import clinicImg from '../assets/photos/clinic-treatment-room.jpg';
+
+const featured = topVideos(6);
+const treatmentGroups = [
+  { name: 'Electrotherapy', items: ['IFT (interferential therapy)', 'Ultrasound therapy (UST)', 'TENS', 'Short-wave diathermy (SWD)', 'LASER therapy', 'Faradic & galvanic stimulation'] },
+  { name: 'Traction & heat', items: ['Cervical traction', 'Pelvic traction', 'Wax bath', 'Faradic foot bath'] },
+  { name: 'Exercise therapy', items: ['Pulley & shoulder wheel', 'Stick exercises', 'Balance & vestibular training', 'Breathing exercises', 'Pelvic floor exercises'] },
+  { name: 'Rehabilitation', items: ['After knee replacement (TKR)', 'After ACL surgery', 'After fractures', 'Nerve palsy & foot drop', 'Children with cerebral palsy'] },
+];
+---
+<Base
+  title={`Physiotherapy in Barasat: ${site.practitioner.name}, ${site.practitioner.qualification}`}
+  description={`${site.clinic.name}, ${fullAddress()}. Physiotherapy for neck & back pain, frozen shoulder, knee pain, post-surgery rehab, vertigo and more, with ${videos.length} free exercise videos in Bengali and Hindi.`}
+  ogImage={heroImg.src}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Physiotherapy & rehabilitation · Barasat</p>
+        <h1>Move with less pain. Care from a physiotherapist close to home.</h1>
+        <p class="lead">
+          <strong>{site.practitioner.name}, {site.practitioner.qualification}</strong> treats pain, stiffness and recovery after surgery or illness at
+          {' '}{site.clinic.name}, {site.clinic.street}, Barasat.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call {site.phone.display}</a>
+          <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+        </div>
+        <ul class="trust">
+          <li><a href={site.google.mapsUrl} target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><Icon name="star" /></span><strong>{site.google.rating}</strong> on Google <span class="muted">({site.google.reviews} reviews)</span></a></li>
+          <li><Icon name="video" /><span><strong>{videos.length}</strong> free exercise videos</span></li>
+          <li><Icon name="lang" /><span>বাংলা · हिन्दी · English</span></li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <Image src={heroImg} alt={`${site.practitioner.name} greeting with a namaste`} widths={[360, 576]} sizes="(min-width: 860px) 420px, 80vw" loading="eager" fetchpriority="high" />
+        <div class="photo-tag"><strong>{site.practitioner.name}</strong><span>{site.practitioner.qualification}, {site.practitioner.role}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE DOES IT HURT -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Conditions we treat</p>
+        <h2>Where does it hurt?</h2>
+        <p class="lead">Choose an area to read about common problems, how physiotherapy helps, and watch exercise videos from the clinic.</p>
+      </div>
+      <div class="grid regions">
+        {regions.map((r) => (
+          <a class="card region" href={url(`/conditions/#${r.id}`)}>
+            <h3>{r.name}</h3>
+            <p class="muted small">{conditionsIn(r.id).map((c) => c.name.split(' & ')[0].split(' (')[0]).join(' · ')}</p>
+            <span class="region-foot"><span class="pill">{videoCountIn(r.id)} videos</span><Icon name="arrow" class="arr" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLINIC & TREATMENTS -->
+  <section class="section section--sand">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">At the clinic</p>
+        <h2>Hands-on care, exercise and the right equipment</h2>
+        <p>Treatment combines exercise therapy, which you can continue at home, with electrotherapy, traction and heat where they help. Every method listed below is shown in the clinic’s own videos.</p>
+        <div class="tgroups">
+          {treatmentGroups.map((g) => (
+            <div><h3>{g.name}</h3><ul class="tag-list">{g.items.map((i) => <li>{i}</li>)}</ul></div>
+          ))}
+        </div>
+      </div>
+      <figure class="clinic-photo">
+        <Image src={clinicImg} alt="Treatment room at Rathtala Physiotherapy with a treatment couch and electrotherapy machines" widths={[600, 1180]} sizes="(min-width: 860px) 520px, 100vw" />
+        <figcaption class="small muted">Treatment room at the clinic, Rathtala Road, Barasat</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Learn with {site.practitioner.name.split(' ')[0]}</p>
+        <h2>Free exercise videos in Bengali and Hindi</h2>
+        <p class="lead">Since {firstVideoYear}, the clinic has published {videos.length} videos explaining exercises and treatments step by step. They have been watched more than {Math.floor(totalViews / 1000)},000 times.</p>
+      </div>
+      <div class="grid grid--3">
+        {featured.map((v) => <VideoCard video={v} showCondition={conditionBySlug(v.condition)?.name} />)}
+      </div>
+      <div class="btn-row center">
+        <a class="btn btn--ghost" href={url('/videos/')}>See all {videos.length} videos <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={site.youtube.url} target="_blank" rel="noopener">Subscribe on YouTube ↗</a>
+      </div>
+      <p class="small muted center">Videos are for general education. Ask before starting new exercises if you have a medical condition.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section class="section section--teal">
+    <div class="container about">
+      <Image src={portraitImg} alt={`Portrait of ${site.practitioner.name}`} widths={[240, 480]} sizes="240px" class="portrait" />
+      <div>
+        <p class="eyebrow">Your physiotherapist</p>
+        <h2>{site.practitioner.name}, {site.practitioner.qualification}</h2>
+        <p>{site.practitioner.name} is the physiotherapist at {site.clinic.name} in Barasat. He has a Bachelor of Physiotherapy (B.P.T.) and treats patients of all ages, from back and joint pain to rehabilitation after surgery, nerve conditions and breathing problems.</p>
+        <p>He also teaches. His YouTube channel explains exercises in Bengali and Hindi, so patients can continue their recovery correctly at home.</p>
+        <a class="btn btn--light" href={url('/about/')}>More about Sugata <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Visit the clinic</p>
+        <h2>Rathtala Road, Barasat</h2>
+        <p class="addr"><Icon name="pin" /> <span>{site.clinic.name}<br />{fullAddress()}</span></p>
+        <p class="addr"><Icon name="clock" /> <span>{site.hoursNote}</span></p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call to book</a>
+          <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+          <a class="btn btn--ghost" href={site.google.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> Directions</a>
+        </div>
+      </div>
+      <iframe class="map" src={site.google.embedUrl} title="Map: Rathtala Physiotherapy & Rehabilitation Centre, Barasat" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: radial-gradient(120% 90% at 85% 10%, var(--teal-100) 0%, transparent 55%), var(--cream); padding-block: clamp(2rem, 6vw, 4.5rem); overflow: hidden; }
+  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.25fr 0.9fr; } }
+  .hero h1 { max-width: 16ch; }
+  .hero .lead { margin-bottom: 1.5rem; }
+  .trust { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; font-size: 0.95rem; }
+  .trust li, .trust a { display: flex; align-items: center; gap: 0.45rem; color: var(--ink); text-decoration: none; }
+  .trust :global(svg) { width: 20px; height: 20px; color: var(--teal-600); }
+  .stars { color: var(--marigold); display: inline-flex; } .stars :global(svg) { color: var(--marigold); }
+  .hero-photo { position: relative; justify-self: center; max-width: 420px; width: 100%; }
+  @media (max-width: 859px) { .hero-photo { max-width: 300px; } }
+  .hero-photo :global(img) { border-radius: 28px 28px 120px 28px; box-shadow: var(--shadow); width: 100%; border: 6px solid #fff; }
+  .hero-photo::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border-radius: 28px 28px 120px 28px; background: var(--marigold); opacity: .25; z-index: -1; }
+  .photo-tag { position: absolute; left: -10px; bottom: 26px; background: #fff; border-radius: 12px; padding: .6rem .9rem; box-shadow: var(--shadow); display: flex; flex-direction: column; line-height: 1.25; font-size: .9rem; }
+  .photo-tag span { color: var(--ink-soft); font-size: .82rem; }
+
+  .regions { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  @media (min-width: 960px) { .regions { grid-template-columns: repeat(3, 1fr); } }
+  .region { display: flex; flex-direction: column; }
+  .region p { flex: 1; }
+  .region-foot { display: flex; justify-content: space-between; align-items: center; }
+  .region :global(.arr) { width: 20px; height: 20px; color: var(--teal-600); }
+
+  .split { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 860px) { .split { grid-template-columns: 1.1fr 1fr; } }
+  .tgroups { display: grid; gap: 1.1rem; margin-top: 1.4rem; }
+  .tgroups h3 { font-family: var(--font); font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; color: var(--teal-700); margin-bottom: .45rem; }
+  .clinic-photo { margin: 0; } .clinic-photo :global(img) { border-radius: var(--radius); box-shadow: var(--shadow); }
+  .clinic-photo figcaption { margin-top: .5rem; }
+
+  .center { justify-content: center; text-align: center; margin-top: 1.6rem; }
+
+  .about { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 760px) { .about { grid-template-columns: 240px 1fr; } }
+  .about :global(.portrait) { width: 240px; border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border: 6px solid rgb(255 255 255 / .15); }
+
+  .addr { display: flex; gap: .6rem; align-items: flex-start; }
+  .addr :global(svg) { width: 22px; height: 22px; color: var(--teal-600); flex: none; margin-top: .2rem; }
+  .map { width: 100%; min-height: 320px; border: 0; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--teal-50); }
+</style>

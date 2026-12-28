@@ -1,0 +1,790 @@
+[
+ {
+  "id": "CRiXffztjhM",
+  "title": "Frozen Shoulder Exercises",
+  "lang": "hi",
+  "date": "2025-07-13",
+  "duration": 1216,
+  "views": 307,
+  "condition": "frozen-shoulder",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "XFW_6N5bUII",
+  "title": "Frozen Shoulder Exercises",
+  "lang": "bn",
+  "date": "2025-07-13",
+  "duration": 1318,
+  "views": 436,
+  "condition": "frozen-shoulder",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "B51eSSWmfBk",
+  "title": "Pulley Exercises For Frozen Shoulder",
+  "lang": "hi",
+  "date": "2025-07-12",
+  "duration": 150,
+  "views": 73,
+  "condition": "frozen-shoulder",
+  "kind": "exercise",
+  "modalities": [
+   "Pulley exercises"
+  ]
+ },
+ {
+  "id": "BYdGojBvyr0",
+  "title": "Pulley Exercises For Frozen Shoulder",
+  "lang": "bn",
+  "date": "2025-07-12",
+  "duration": 153,
+  "views": 42,
+  "condition": "frozen-shoulder",
+  "kind": "exercise",
+  "modalities": [
+   "Pulley exercises"
+  ]
+ },
+ {
+  "id": "8Y5ddcy2_ho",
+  "title": "Stick Exercises For Frozen Shoulder",
+  "lang": "hi",
+  "date": "2025-07-11",
+  "duration": 145,
+  "views": 21,
+  "condition": "frozen-shoulder",
+  "kind": "exercise",
+  "modalities": [
+   "Stick exercises"
+  ]
+ },
+ {
+  "id": "lulubyM0IMU",
+  "title": "Stick Exercises For Frozen Shoulder",
+  "lang": "bn",
+  "date": "2025-07-11",
+  "duration": 156,
+  "views": 46,
+  "condition": "frozen-shoulder",
+  "kind": "exercise",
+  "modalities": [
+   "Stick exercises"
+  ]
+ },
+ {
+  "id": "HuXghDBi3UE",
+  "title": "Shoulder Wheel Exercises",
+  "lang": "hi",
+  "date": "2025-07-10",
+  "duration": 117,
+  "views": 28,
+  "condition": "frozen-shoulder",
+  "kind": "exercise",
+  "modalities": [
+   "Shoulder wheel"
+  ]
+ },
+ {
+  "id": "cokF9RtkWX8",
+  "title": "Shoulder Wheel Exercises",
+  "lang": "bn",
+  "date": "2025-07-10",
+  "duration": 126,
+  "views": 41,
+  "condition": "frozen-shoulder",
+  "kind": "exercise",
+  "modalities": [
+   "Shoulder wheel"
+  ]
+ },
+ {
+  "id": "XhIHUdUcGlU",
+  "title": "Post Operative Physiotherapy For ACL Surgery",
+  "lang": "hi",
+  "date": "2025-01-24",
+  "duration": 1241,
+  "views": 65,
+  "condition": "acl-surgery-rehab",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "77r-x-612CY",
+  "title": "Post Operative Physiotherapy For ACL Surgery",
+  "lang": "bn",
+  "date": "2025-01-24",
+  "duration": 1241,
+  "views": 216,
+  "condition": "acl-surgery-rehab",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "szvP_Kx5dgg",
+  "title": "Complete Physiotherapy For Total Knee Replacement (TKR)",
+  "lang": "hi",
+  "date": "2024-08-31",
+  "duration": 1550,
+  "views": 147,
+  "condition": "knee-replacement-rehab",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "Rr8Z3fZgYVM",
+  "title": "Complete Physiotherapy For Total Knee Replacement (TKR)",
+  "lang": "bn",
+  "date": "2024-08-31",
+  "duration": 1570,
+  "views": 309,
+  "condition": "knee-replacement-rehab",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "UnHEap8wvY8",
+  "title": "LASER Therapy For De Quervain's Tenosynovitis",
+  "lang": "hi",
+  "date": "2024-08-22",
+  "duration": 345,
+  "views": 202,
+  "condition": "de-quervains-tenosynovitis",
+  "kind": "treatment",
+  "modalities": [
+   "LASER therapy"
+  ]
+ },
+ {
+  "id": "0v86ElX_2PY",
+  "title": "LASER Therapy For De Quervain's Tenosynovitis",
+  "lang": "bn",
+  "date": "2024-08-21",
+  "duration": 345,
+  "views": 108,
+  "condition": "de-quervains-tenosynovitis",
+  "kind": "treatment",
+  "modalities": [
+   "LASER therapy"
+  ]
+ },
+ {
+  "id": "mDjc4uM-h1s",
+  "title": "Osteoarthritis (O.A.) Knee Exercises",
+  "lang": "hi",
+  "date": "2024-08-03",
+  "duration": 1207,
+  "views": 155,
+  "condition": "knee-osteoarthritis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "pHO3nXRC5SU",
+  "title": "Osteoarthritis (O.A.) Knee Exercises",
+  "lang": "bn",
+  "date": "2024-08-03",
+  "duration": 1231,
+  "views": 403,
+  "condition": "knee-osteoarthritis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "9bdFPlNJwSM",
+  "title": "I.F.T. For Tennis Elbow",
+  "lang": "hi",
+  "date": "2024-06-16",
+  "duration": 167,
+  "views": 157,
+  "condition": "tennis-elbow",
+  "kind": "treatment",
+  "modalities": [
+   "IFT (interferential therapy)"
+  ]
+ },
+ {
+  "id": "ZQ8oIDfg5PE",
+  "title": "U.S.T. For Tennis Elbow",
+  "lang": "hi",
+  "date": "2024-06-16",
+  "duration": 166,
+  "views": 89,
+  "condition": "tennis-elbow",
+  "kind": "treatment",
+  "modalities": [
+   "Ultrasound therapy (UST)"
+  ]
+ },
+ {
+  "id": "0QdIVGyxvh4",
+  "title": "Pulmonary Fibrosis Exercises",
+  "lang": "hi",
+  "date": "2024-06-12",
+  "duration": 690,
+  "views": 568,
+  "condition": "pulmonary-fibrosis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "emvh7Th8a7E",
+  "title": "Pulmonary Fibrosis Exercises",
+  "lang": "bn",
+  "date": "2024-06-12",
+  "duration": 749,
+  "views": 626,
+  "condition": "pulmonary-fibrosis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "a5-hhDIrpBY",
+  "title": "Cervical Spondylosis Exercises",
+  "lang": "bn",
+  "date": "2024-02-15",
+  "duration": 1009,
+  "views": 3850,
+  "condition": "cervical-spondylosis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "gNqwQrF-bgk",
+  "title": "Cervical Spondylosis Exercises",
+  "lang": "hi",
+  "date": "2024-02-14",
+  "duration": 1005,
+  "views": 149,
+  "condition": "cervical-spondylosis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "XA2TgCzEACs",
+  "title": "U.S.T. For Frozen Shoulder",
+  "lang": "hi",
+  "date": "2024-02-13",
+  "duration": 232,
+  "views": 165,
+  "condition": "frozen-shoulder",
+  "kind": "treatment",
+  "modalities": [
+   "Ultrasound therapy (UST)"
+  ]
+ },
+ {
+  "id": "ORah0i79G3s",
+  "title": "I.F.T. For Frozen Shoulder",
+  "lang": "hi",
+  "date": "2024-02-12",
+  "duration": 256,
+  "views": 304,
+  "condition": "frozen-shoulder",
+  "kind": "treatment",
+  "modalities": [
+   "IFT (interferential therapy)"
+  ]
+ },
+ {
+  "id": "6-djpd_8Y54",
+  "title": "Urinary Incontinence Exercises or Pelvic Floor Exercises",
+  "lang": "hi",
+  "date": "2024-01-12",
+  "duration": 1091,
+  "views": 179,
+  "condition": "pelvic-floor-incontinence",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "fVvARAbjSc4",
+  "title": "Urinary Incontinence Exercises Or Pelvic Floor Exercises",
+  "lang": "bn",
+  "date": "2024-01-11",
+  "duration": 1269,
+  "views": 1133,
+  "condition": "pelvic-floor-incontinence",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "KO_c7F66ULY",
+  "title": "I.F.T. For Frozen Shoulder",
+  "lang": "bn",
+  "date": "2023-10-29",
+  "duration": 253,
+  "views": 474,
+  "condition": "frozen-shoulder",
+  "kind": "treatment",
+  "modalities": [
+   "IFT (interferential therapy)"
+  ]
+ },
+ {
+  "id": "vF7MDQ8zKeQ",
+  "title": "Exercises For PIVD (Prolapsed Intervertebral Disc)",
+  "lang": "bn",
+  "date": "2023-09-26",
+  "duration": 969,
+  "views": 4322,
+  "condition": "slipped-disc-pivd",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "dKuslZt5B_4",
+  "title": "U.S.T. For Frozen Shoulder",
+  "lang": "bn",
+  "date": "2023-09-17",
+  "duration": 229,
+  "views": 667,
+  "condition": "frozen-shoulder",
+  "kind": "treatment",
+  "modalities": [
+   "Ultrasound therapy (UST)"
+  ]
+ },
+ {
+  "id": "d6Urt3dbeMA",
+  "title": "Exercises For De Quervain's Tenosynovitis",
+  "lang": "bn",
+  "date": "2023-07-31",
+  "duration": 562,
+  "views": 775,
+  "condition": "de-quervains-tenosynovitis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "Zo75QlvD7uw",
+  "title": "Physiotherapy For Wrist Drop",
+  "lang": "bn",
+  "date": "2023-07-16",
+  "duration": 1032,
+  "views": 1163,
+  "condition": "wrist-drop",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "4DTPh-SnqlU",
+  "title": "U.S.T. For De Quervain's Tenosynovitis",
+  "lang": "bn",
+  "date": "2023-05-04",
+  "duration": 238,
+  "views": 383,
+  "condition": "de-quervains-tenosynovitis",
+  "kind": "treatment",
+  "modalities": [
+   "Ultrasound therapy (UST)"
+  ]
+ },
+ {
+  "id": "bVcVegL_soI",
+  "title": "Exercises For Trigger Thumb",
+  "lang": "bn",
+  "date": "2023-03-26",
+  "duration": 574,
+  "views": 3441,
+  "condition": "trigger-finger-thumb",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "FDpm_uRbVII",
+  "title": "Exercises For Trigger Finger",
+  "lang": "bn",
+  "date": "2023-03-19",
+  "duration": 1054,
+  "views": 2599,
+  "condition": "trigger-finger-thumb",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "7jFKh_FN2JM",
+  "title": "U.S.T. For Trigger Finger",
+  "lang": "bn",
+  "date": "2022-12-16",
+  "duration": 222,
+  "views": 917,
+  "condition": "trigger-finger-thumb",
+  "kind": "treatment",
+  "modalities": [
+   "Ultrasound therapy (UST)"
+  ]
+ },
+ {
+  "id": "vGzL62RFHJI",
+  "title": "Balance And Coordination Exercises PART- 4",
+  "lang": "bn",
+  "date": "2022-01-09",
+  "duration": 844,
+  "views": 827,
+  "condition": "balance-coordination",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "oaxDE37H1Lk",
+  "title": "Balance And Coordination Exercises PART- 3",
+  "lang": "bn",
+  "date": "2022-01-08",
+  "duration": 864,
+  "views": 910,
+  "condition": "balance-coordination",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "jxSuSr4Yshs",
+  "title": "Balance And Coordination Exercises PART- 2",
+  "lang": "bn",
+  "date": "2022-01-08",
+  "duration": 757,
+  "views": 1460,
+  "condition": "balance-coordination",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "Z4x93KaK1Lw",
+  "title": "Balance And Coordination Exercises PART- 1",
+  "lang": "bn",
+  "date": "2022-01-08",
+  "duration": 500,
+  "views": 1860,
+  "condition": "balance-coordination",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "TC4mUOe8t74",
+  "title": "Wax Bath For Post-Operative Distal Humerus Fractures",
+  "lang": "bn",
+  "date": "2022-01-06",
+  "duration": 456,
+  "views": 2305,
+  "condition": "elbow-fracture-rehab",
+  "kind": "treatment",
+  "modalities": [
+   "Wax bath"
+  ]
+ },
+ {
+  "id": "aNdeE4hJECc",
+  "title": "U.S.T. For Cervical Spondylosis",
+  "lang": "bn",
+  "date": "2022-01-06",
+  "duration": 204,
+  "views": 1818,
+  "condition": "cervical-spondylosis",
+  "kind": "treatment",
+  "modalities": [
+   "Ultrasound therapy (UST)"
+  ]
+ },
+ {
+  "id": "vPRNI6C3fH8",
+  "title": "Vestibular Exercises",
+  "lang": "bn",
+  "date": "2021-11-14",
+  "duration": 1382,
+  "views": 39691,
+  "condition": "vertigo-dizziness",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "5rQzoCFU6N4",
+  "title": "Physiotherapy For Foot Drop",
+  "lang": "bn",
+  "date": "2021-08-08",
+  "duration": 936,
+  "views": 6460,
+  "condition": "foot-drop",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "eCi2BQgRYoQ",
+  "title": "Exercises For Spondylolisthesis",
+  "lang": "bn",
+  "date": "2021-06-28",
+  "duration": 590,
+  "views": 3559,
+  "condition": "spondylolisthesis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "53SMfjMEycM",
+  "title": "Breathing Exercises",
+  "lang": "bn",
+  "date": "2021-04-04",
+  "duration": 584,
+  "views": 22294,
+  "condition": "breathing-copd",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "dMfyL0Tts50",
+  "title": "Modified Bike For Cerebral Palsy(C.P.) Child",
+  "lang": "bn",
+  "date": "2021-03-08",
+  "duration": 325,
+  "views": 206,
+  "condition": "cerebral-palsy",
+  "kind": "treatment",
+  "modalities": [
+   "Modified bike"
+  ]
+ },
+ {
+  "id": "GtYhQpB8n8M",
+  "title": "Faradic Foot Bath For Calcaneal Spur",
+  "lang": "bn",
+  "date": "2021-02-04",
+  "duration": 251,
+  "views": 1877,
+  "condition": "heel-pain-calcaneal-spur",
+  "kind": "treatment",
+  "modalities": [
+   "Faradic foot bath"
+  ]
+ },
+ {
+  "id": "cDH4ChbO3Ik",
+  "title": "Calipers Walking For Cerebral Palsy (C.P.) Child",
+  "lang": "bn",
+  "date": "2021-01-17",
+  "duration": 552,
+  "views": 537,
+  "condition": "cerebral-palsy",
+  "kind": "treatment",
+  "modalities": [
+   "Calipers (KAFO) walking"
+  ]
+ },
+ {
+  "id": "g3Q_kMzd9y4",
+  "title": "I.F.T. For Tennis Elbow",
+  "lang": "bn",
+  "date": "2021-01-07",
+  "duration": 174,
+  "views": 814,
+  "condition": "tennis-elbow",
+  "kind": "treatment",
+  "modalities": [
+   "IFT (interferential therapy)"
+  ]
+ },
+ {
+  "id": "sNkJ-eR8X0A",
+  "title": "U.S.T. For Tennis Elbow",
+  "lang": "bn",
+  "date": "2020-12-31",
+  "duration": 175,
+  "views": 613,
+  "condition": "tennis-elbow",
+  "kind": "treatment",
+  "modalities": [
+   "Ultrasound therapy (UST)"
+  ]
+ },
+ {
+  "id": "Bgzp3AWVP7g",
+  "title": "LASER Therapy For Lumbar Spondylosis",
+  "lang": "bn",
+  "date": "2020-09-01",
+  "duration": 290,
+  "views": 1109,
+  "condition": "lumbar-spondylosis",
+  "kind": "treatment",
+  "modalities": [
+   "LASER therapy"
+  ]
+ },
+ {
+  "id": "NSZ52ioJQ0s",
+  "title": "Wax Bath For Calcaneal Spur",
+  "lang": "bn",
+  "date": "2020-08-05",
+  "duration": 197,
+  "views": 2194,
+  "condition": "heel-pain-calcaneal-spur",
+  "kind": "treatment",
+  "modalities": [
+   "Wax bath"
+  ]
+ },
+ {
+  "id": "T6Cie4MsVh4",
+  "title": "U.S.T. For Calcaneal Spur",
+  "lang": "bn",
+  "date": "2020-08-05",
+  "duration": 231,
+  "views": 1616,
+  "condition": "heel-pain-calcaneal-spur",
+  "kind": "treatment",
+  "modalities": [
+   "Ultrasound therapy (UST)"
+  ]
+ },
+ {
+  "id": "HHyniTtvxt4",
+  "title": "TENS For Lumbar Spondylosis",
+  "lang": "bn",
+  "date": "2020-07-21",
+  "duration": 221,
+  "views": 1633,
+  "condition": "lumbar-spondylosis",
+  "kind": "treatment",
+  "modalities": [
+   "TENS"
+  ]
+ },
+ {
+  "id": "44A4yHUKbwQ",
+  "title": "S.W.D. for Lumbar Spondylosis",
+  "lang": "bn",
+  "date": "2020-07-12",
+  "duration": 231,
+  "views": 1348,
+  "condition": "lumbar-spondylosis",
+  "kind": "treatment",
+  "modalities": [
+   "Short-wave diathermy (SWD)"
+  ]
+ },
+ {
+  "id": "uSxNw67D2_U",
+  "title": "PELVIC TRACTION FOR LUMBAR SPONDYLOSIS",
+  "lang": "bn",
+  "date": "2020-06-26",
+  "duration": 301,
+  "views": 1207,
+  "condition": "lumbar-spondylosis",
+  "kind": "treatment",
+  "modalities": [
+   "Pelvic traction"
+  ]
+ },
+ {
+  "id": "iNgQbgPXqSM",
+  "title": "Physiotherapy for Diabetic Neuropathy",
+  "lang": "bn",
+  "date": "2020-05-29",
+  "duration": 479,
+  "views": 2473,
+  "condition": "diabetic-neuropathy",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "s-862fyTagQ",
+  "title": "Physiotherapy for Total Knee Replacement (TKR)",
+  "lang": "bn",
+  "date": "2020-05-28",
+  "duration": 338,
+  "views": 2871,
+  "condition": "knee-replacement-rehab",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "BKqjS3DEpOQ",
+  "title": "Physiotherapy after Total Knee Replacement(TKR) for a Dwarfism(4') Patient",
+  "lang": "bn",
+  "date": "2020-05-19",
+  "duration": 631,
+  "views": 284,
+  "condition": "knee-replacement-rehab",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "-WKxaiP7azo",
+  "title": "Physiotherapy for Bell's Palsy",
+  "lang": "bn",
+  "date": "2020-05-17",
+  "duration": 1136,
+  "views": 3020,
+  "condition": "bells-palsy",
+  "kind": "programme",
+  "modalities": []
+ },
+ {
+  "id": "urkLkMK-6tw",
+  "title": "TENS for Cervical Spondylosis",
+  "lang": "bn",
+  "date": "2020-05-17",
+  "duration": 173,
+  "views": 1019,
+  "condition": "cervical-spondylosis",
+  "kind": "treatment",
+  "modalities": [
+   "TENS"
+  ]
+ },
+ {
+  "id": "d3gl5-wOFkQ",
+  "title": "Cervical Traction for cervical spondylosis",
+  "lang": "bn",
+  "date": "2020-05-17",
+  "duration": 281,
+  "views": 1149,
+  "condition": "cervical-spondylosis",
+  "kind": "treatment",
+  "modalities": [
+   "Cervical traction"
+  ]
+ },
+ {
+  "id": "KnAt0mHlkhI",
+  "title": "Exercises for Lumbar spondylosis",
+  "lang": "bn",
+  "date": "2020-05-16",
+  "duration": 397,
+  "views": 17844,
+  "condition": "lumbar-spondylosis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "Dr-E7NGUiHM",
+  "title": "Exercises for Frozen shoulder",
+  "lang": "bn",
+  "date": "2020-05-15",
+  "duration": 336,
+  "views": 3715,
+  "condition": "frozen-shoulder",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "6_fynb5LNzs",
+  "title": "Exercises for Osteoarthritis(OA) knee",
+  "lang": "bn",
+  "date": "2020-05-14",
+  "duration": 268,
+  "views": 6794,
+  "condition": "knee-osteoarthritis",
+  "kind": "exercise",
+  "modalities": []
+ },
+ {
+  "id": "mgXz-n-MxV8",
+  "title": "Exercises for cervical spondylosis",
+  "lang": "bn",
+  "date": "2020-05-12",
+  "duration": 276,
+  "views": 7622,
+  "condition": "cervical-spondylosis",
+  "kind": "exercise",
+  "modalities": []
+ }
+]

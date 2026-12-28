@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { videos, regions, conditionBySlug, totalViews, firstVideoYear } from '../lib/content';
+import { site } from '../data/site';
+const sorted = [...videos].sort((a, b) => b.views - a.views);
+const bn = videos.filter((v) => v.lang === 'bn').length, hi = videos.length - bn;
+---
+<Base title="Exercise video library (Bengali & Hindi)" description={`${videos.length} free physiotherapy exercise and treatment videos in Bengali and Hindi by ${site.practitioner.name}, ${site.practitioner.qualification}, Barasat.`}>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Video library</p>
+        <h1>Physiotherapy videos in Bengali and Hindi</h1>
+        <p class="lead">{videos.length} videos since {firstVideoYear}: {bn} in Bengali, {hi} in Hindi, watched more than {Math.floor(totalViews / 1000)},000 times. Filter by body area or language.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter videos">
+        <div class="chips" data-filter="region">
+          <button type="button" aria-pressed="true" data-value="all">All areas</button>
+          {regions.map((r) => <button type="button" aria-pressed="false" data-value={r.id}>{r.name}</button>)}
+        </div>
+        <div class="chips" data-filter="lang">
+          <button type="button" aria-pressed="true" data-value="all">All languages</button>
+          <button type="button" aria-pressed="false" data-value="bn">বাংলা Bengali</button>
+          <button type="button" aria-pressed="false" data-value="hi">हिन्दी Hindi</button>
+        </div>
+        <p class="small muted" aria-live="polite"><span id="count">{videos.length}</span> videos shown</p>
+      </div>
+      <div class="grid grid--3" id="vgrid">
+        {sorted.map((v) => {
+          const c = conditionBySlug(v.condition)!;
+          return <div class="vitem" data-region={c.region} data-lang={v.lang}><VideoCard video={v} showCondition={c.name} /></div>;
+        })}
+      </div>
+      <p class="small muted center">All videos are on the clinic’s <a href={site.youtube.url} target="_blank" rel="noopener">YouTube channel</a>. They are general education, not a personal treatment plan.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  const state: Record<string, string> = { region: 'all', lang: 'all' };
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.vitem'));
+  const count = document.getElementById('count');
+  document.querySelectorAll<HTMLElement>('.chips').forEach((group) => {
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button'); if (!btn) return;
+      group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      state[group.dataset.filter!] = btn.dataset.value!;
+      let n = 0;
+      items.forEach((it) => {
+        const show = (state.region === 'all' || it.dataset.region === state.region) && (state.lang === 'all' || it.dataset.lang === state.lang);
+        it.hidden = !show; if (show) n++;
+      });
+      if (count) count.textContent = String(n);
+    });
+  });
+</script>
+<style>
+  .filters { display: grid; gap: .7rem; margin-bottom: 1.6rem; position: sticky; top: 68px; z-index: 5; background: var(--cream); padding-block: .7rem; }
+  .chips { display: flex; gap: .4rem; flex-wrap: wrap; }
+  @media (max-width: 859px) { .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; } .filters { position: static; } }
+  .chips button { flex: none; font: inherit; font-size: .9rem; font-weight: 600; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--teal-900); cursor: pointer; }
+  .chips button[aria-pressed='true'] { background: var(--teal-700); border-color: var(--teal-700); color: #fff; }
+  .filters p { margin: 0; }
+  .vitem[hidden] { display: none; }
+  .vitem > :global(*) { height: 100%; }
+  .center { text-align: center; margin-top: 2rem; }
+</style>

@@ -1,0 +1,40 @@
+---
+import { site, fullAddress } from '../data/site';
+import { url } from '../lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <p class="fname">{site.clinic.name}</p>
+      <p>{fullAddress()}</p>
+      <p><a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
+      <p><a href={site.youtube.url} target="_blank" rel="noopener">YouTube channel ↗</a> · <a href={site.google.mapsUrl} target="_blank" rel="noopener">Google Maps ↗</a></p>
+    </div>
+    <div>
+      <p class="fh">Explore</p>
+      <ul>
+        <li><a href={url('/conditions/')}>Conditions we treat</a></li>
+        <li><a href={url('/videos/')}>Exercise video library</a></li>
+        <li><a href={url('/about/')}>About {site.practitioner.name}</a></li>
+        <li><a href={url('/contact/')}>Contact & directions</a></li>
+        <li><a href={url('/privacy/')}>Privacy</a></li>
+      </ul>
+    </div>
+    <div class="disclaimer">
+      <p class="fh">Please note</p>
+      <p>The information and videos on this website are general education only. They are not a substitute for an assessment, diagnosis or treatment by a qualified health professional. In an emergency, go to the nearest hospital.</p>
+    </div>
+  </div>
+  <div class="container base">© {year} {site.clinic.name}, Barasat</div>
+</footer>
+<style>
+  .site-footer { background: var(--teal-900); color: #cfe3e1; padding-top: 3rem; font-size: 0.95rem; }
+  .site-footer a { color: #fff; }
+  .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .fname { font-family: var(--font-display); font-size: 1.2rem; color: #fff; font-weight: 700; }
+  .fh { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; color: var(--marigold); font-weight: 700; }
+  ul { list-style: none; padding: 0; margin: 0; } li { margin-bottom: .4rem; }
+  .disclaimer p:last-child { font-size: .88rem; }
+  .base { border-top: 1px solid rgb(255 255 255 / .12); margin-top: 2rem; padding-block: 1.2rem; font-size: .85rem; color: #9fc0bd; }
+</style>

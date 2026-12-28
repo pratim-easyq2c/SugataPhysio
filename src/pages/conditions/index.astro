@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { regions, conditionsIn, videosFor } from '../../lib/content';
+import { url } from '../../lib/url';
+---
+<Base title="Conditions we treat" description="Physiotherapy in Barasat for neck and back pain, frozen shoulder, knee arthritis, knee replacement and ACL rehab, tennis elbow, heel pain, vertigo, Bell's palsy, breathing problems, pelvic floor weakness and cerebral palsy.">
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Conditions we treat</p>
+        <h1>Find your problem</h1>
+        <p class="lead">Each page explains the condition in plain language, how physiotherapy can help, the treatments used at the clinic, and exercise videos in Bengali and Hindi.</p>
+      </div>
+      <nav class="jump" aria-label="Body areas">
+        {regions.map((r) => <a href={`#${r.id}`}>{r.name}</a>)}
+      </nav>
+      {regions.map((r) => (
+        <section id={r.id} class="region">
+          <h2>{r.name}</h2>
+          <div class="grid grid--3">
+            {conditionsIn(r.id).map((c) => (
+              <a class="card" href={url(`/conditions/${c.slug}/`)}>
+                <h3>{c.name}</h3>
+                {c.aka && <p class="small muted aka">{c.aka}</p>}
+                <p class="small">{c.summary.split('. ')[0]}.</p>
+                <span class="foot"><span class="pill">{videosFor(c.slug).length} video{videosFor(c.slug).length > 1 ? 's' : ''}</span><Icon name="arrow" class="arr" /></span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+      <div class="card not-listed">
+        <h2>Don’t see your problem?</h2>
+        <p>This list follows the clinic’s video library. Physiotherapy helps with many more conditions. Call or WhatsApp to ask.</p>
+        <a class="btn btn--primary" href={url('/contact/')}>Contact the clinic</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .jump a { padding: .4rem .85rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--teal-900); }
+  .jump a:hover { border-color: var(--teal-600); }
+  .region { padding-top: 2.2rem; scroll-margin-top: 90px; }
+  .card { display: flex; flex-direction: column; }
+  .card .small:not(.aka) { flex: 1; }
+  .aka { margin-top: -.2rem; font-style: italic; }
+  .foot { display: flex; justify-content: space-between; align-items: center; margin-top: .4rem; }
+  .card :global(.arr) { width: 20px; height: 20px; color: var(--teal-600); }
+  .not-listed { margin-top: 3rem; background: var(--teal-50); border-color: var(--teal-100); }
+</style>

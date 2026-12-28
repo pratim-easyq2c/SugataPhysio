@@ -6,7 +6,7 @@ import VideoCard from '../components/VideoCard.astro';
 import { site, whatsappLink, fullAddress } from '../data/site';
 import { regions, conditionsIn, videoCountIn, topVideos, videos, totalViews, firstVideoYear, conditionBySlug } from '../lib/content';
 import { url } from '../lib/url';
-import heroImg from '../assets/photos/sugata-namaste-welcome.jpg';
+import heroImg from '../assets/photos/sugata-standing-welcome.jpg';
 import portraitImg from '../assets/photos/sugata-portrait.jpg';
 import clinicImg from '../assets/photos/clinic-treatment-room.jpg';
 
@@ -44,7 +44,7 @@ const treatmentGroups = [
         </ul>
       </div>
       <div class="hero-photo">
-        <Image src={heroImg} alt={`${site.practitioner.name} greeting with a namaste`} widths={[360, 576]} sizes="(min-width: 860px) 420px, 80vw" loading="eager" fetchpriority="high" />
+        <Image src={heroImg} alt={`${site.practitioner.name}, physiotherapist, at Rathtala Physiotherapy & Rehabilitation Centre`} widths={[360, 576]} sizes="(min-width: 860px) 420px, 80vw" loading="eager" fetchpriority="high" />
         <div class="photo-tag"><strong>{site.practitioner.name}</strong><span>{site.practitioner.qualification}, {site.practitioner.role}</span></div>
       </div>
     </div>

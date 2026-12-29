@@ -1,0 +1,56 @@
+---
+import LayoutB from '../../layouts/LayoutB.astro';
+import VideoRow from '../../components/b/VideoRow.astro';
+import { videos, regions, conditionsIn, videosFor, totalViews, firstVideoYear } from '../../lib/content';
+import { site } from '../../data/site';
+const bn = videos.filter((v) => v.lang === 'bn').length, hi = videos.length - bn;
+const byRegion = regions.map((r) => ({ r, items: conditionsIn(r.id).flatMap((c) => videosFor(c.slug)) })).filter((g) => g.items.length);
+---
+<LayoutB title="Exercise video library (Bengali & Hindi)" description={`${videos.length} free physiotherapy exercise and treatment videos in Bengali and Hindi by ${site.practitioner.name}, ${site.practitioner.qualification}, Barasat.`}>
+  <section class="sec top">
+    <div class="wrap">
+      <p class="kicker">Video library</p>
+      <h1>Physiotherapy videos in Bengali and Hindi</h1>
+      <p class="standfirst measure">{videos.length} videos since {firstVideoYear}: {bn} in Bengali, {hi} in Hindi, watched more than {Math.floor(totalViews / 1000)},000 times. Grouped by body area.</p>
+    </div>
+  </section>
+  <section class="sec lib">
+    <div class="wrap">
+      <div class="bar">
+        <div class="seg" data-filter="lang" role="group" aria-label="Language">
+          <button type="button" aria-pressed="true" data-value="all">All languages</button>
+          <button type="button" aria-pressed="false" data-value="bn">বাংলা Bengali</button>
+          <button type="button" aria-pressed="false" data-value="hi">हिन्दी Hindi</button>
+        </div>
+        <p class="small muted" aria-live="polite"><span data-count>{videos.length}</span> videos</p>
+        <nav class="jump small" aria-label="Jump to body area">{byRegion.map(({ r }) => <a href={`#${r.id}`}>{r.name}</a>)}</nav>
+      </div>
+      {byRegion.map(({ r, items }) => (
+        <section id={r.id} class="group" data-group>
+          <h2>{r.name} <span class="muted cnt">{items.length}</span></h2>
+          <ol class="playlist">{items.map((v) => <VideoRow video={v} attrs={{ 'data-item': '', 'data-lang': v.lang }} />)}</ol>
+        </section>
+      ))}
+      <p class="small muted">All videos are on the clinic’s <a href={site.youtube.url} target="_blank" rel="noopener">YouTube channel</a>. They are general education, not a personal treatment plan.</p>
+    </div>
+  </section>
+</LayoutB>
+<style>
+  .top { padding-bottom: 2rem; }
+  .lib { border-top: 1px solid var(--rule); padding-top: 2rem; }
+  .bar { display: grid; gap: 0.9rem; margin-bottom: 2.5rem; }
+  @media (min-width: 900px) { .bar { grid-template-columns: auto 1fr; align-items: center; } .jump { grid-column: 1 / -1; } }
+  .bar p { margin: 0; }
+  .seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; width: max-content; max-width: 100%; }
+  .seg button { font: 600 0.92rem/1 var(--sans); padding: 0.75rem 1rem; min-height: 44px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+  .seg button + button { border-left: 1.5px solid var(--ink); }
+  .seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+  .jump a { color: var(--ink-soft); }
+  .group { margin-bottom: 3rem; }
+  .group[hidden] { display: none; }
+  .group h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .cnt { font-size: 1rem; font-family: var(--sans); }
+  .playlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .playlist :global([hidden]) { display: none; }
+</style>

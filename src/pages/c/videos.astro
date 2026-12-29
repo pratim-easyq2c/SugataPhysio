@@ -1,0 +1,47 @@
+---
+import LayoutC from '../../layouts/LayoutC.astro';
+import VideoCardC from '../../components/c/VideoCardC.astro';
+import { videos, regions, conditionBySlug, totalViews, firstVideoYear } from '../../lib/content';
+import { site } from '../../data/site';
+const sorted = [...videos].sort((a, b) => b.views - a.views);
+const bn = videos.filter((v) => v.lang === 'bn').length, hi = videos.length - bn;
+---
+<LayoutC title="Exercise video library (Bengali & Hindi)" description={`${videos.length} free physiotherapy exercise and treatment videos in Bengali and Hindi by ${site.practitioner.name}, ${site.practitioner.qualification}, Barasat.`}>
+  <section class="sec">
+    <div class="wrap">
+      <span class="tag">Video library</span>
+      <h1 class="ttl">Physiotherapy videos in Bengali and Hindi</h1>
+      <p class="lead">{videos.length} videos since {firstVideoYear}: {bn} in Bengali, {hi} in Hindi, watched more than {Math.floor(totalViews / 1000)},000 times. Filter by body area or language.</p>
+      <div class="tools tile">
+        <div class="seg" data-filter="lang" role="group" aria-label="Language">
+          <button type="button" aria-pressed="true" data-value="all">All</button>
+          <button type="button" aria-pressed="false" data-value="bn">বাংলা Bengali</button>
+          <button type="button" aria-pressed="false" data-value="hi">हिन्दी Hindi</button>
+        </div>
+        <div class="chips scroll" data-filter="region" role="group" aria-label="Body area">
+          <button type="button" aria-pressed="true" data-value="all">All areas</button>
+          {regions.map((r) => <button type="button" aria-pressed="false" data-value={r.id}>{r.name}</button>)}
+        </div>
+        <p class="small muted" aria-live="polite"><span data-count>{videos.length}</span> videos shown · most watched first</p>
+      </div>
+      <div class="vgrid">
+        {sorted.map((v) => <VideoCardC video={v} attrs={{ 'data-item': '', 'data-lang': v.lang, 'data-region': conditionBySlug(v.condition)!.region }} />)}
+      </div>
+      <p class="small muted" data-empty hidden>No videos match these filters.</p>
+      <p class="small muted foot">All videos are on the clinic’s <a href={site.youtube.url} target="_blank" rel="noopener">YouTube channel</a>. They are general education, not a personal treatment plan.</p>
+    </div>
+  </section>
+</LayoutC>
+<style>
+  .ttl { margin-top: 0.8rem; }
+  .lead { max-width: 62ch; }
+  .tools { display: grid; gap: 0.9rem; margin: 1.5rem 0; position: sticky; top: 78px; z-index: 5; padding: 1rem; }
+  @media (max-width: 899px) { .tools { position: static; } }
+  .tools p { margin: 0; }
+  .seg { display: inline-flex; background: var(--bg); border-radius: 999px; padding: 4px; width: max-content; max-width: 100%; }
+  .seg button { font: 700 0.9rem/1 var(--font); border: 0; background: transparent; color: var(--ink); padding: 0.6rem 1rem; min-height: 40px; border-radius: 999px; cursor: pointer; }
+  .seg button[aria-pressed='true'] { background: #fff; color: var(--indigo-700); box-shadow: 0 1px 4px rgb(21 19 43 / .12); }
+  .vgrid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .vgrid > :global([hidden]) { display: none; }
+  .foot { margin-top: 2rem; text-align: center; }
+</style>

@@ -1,0 +1,71 @@
+---
+import LayoutC from '../../../layouts/LayoutC.astro';
+import Icon from '../../../components/Icon.astro';
+import { tintOf } from '../../../components/c/tint';
+import { regions, conditions, conditionsIn, videosFor, regionOf } from '../../../lib/content';
+import { site, whatsappLink } from '../../../data/site';
+import { vurl } from '../../../lib/versions';
+const searchIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+---
+<LayoutC title="Conditions we treat" description="Physiotherapy in Barasat for neck and back pain, frozen shoulder, knee arthritis, knee replacement and ACL rehab, tennis elbow, heel pain, vertigo, Bell's palsy, breathing problems, pelvic floor weakness and cerebral palsy.">
+  <section class="sec">
+    <div class="wrap">
+      <span class="tag">Conditions we treat</span>
+      <h1 class="ttl">Find your problem</h1>
+      <p class="lead">Each page explains the condition in plain language, how physiotherapy can help, the treatments used at the clinic, and exercise videos in Bengali and Hindi.</p>
+      <div class="tools">
+        <label class="visually-hidden" for="q">Search conditions</label>
+        <div class="search"><Fragment set:html={searchIcon} /><input id="q" type="search" placeholder="Search, e.g. “shoulder” or “sciatica”" autocomplete="off" data-search /></div>
+        <div class="chips scroll" data-filter="region" role="group" aria-label="Body area">
+          <button type="button" aria-pressed="true" data-value="all">All areas</button>
+          {regions.map((r) => <button type="button" aria-pressed="false" data-value={r.id}>{r.name}</button>)}
+        </div>
+        <p class="small muted" aria-live="polite"><span data-count>{conditions.length}</span> conditions</p>
+      </div>
+      <div class="grid">
+        {regions.map((r) => conditionsIn(r.id).map((c) => {
+          const n = videosFor(c.slug).length;
+          return (
+            <a id={conditionsIn(r.id)[0] === c ? r.id : undefined} class={`tile cc`} href={vurl('c', `/conditions/${c.slug}/`)} data-item data-region={c.region} data-text={`${c.name} ${c.aka ?? ''} ${c.summary} ${regionOf(c).name}`.toLowerCase()}>
+              <span class={`tag t-${tintOf[c.region]}`}>{regionOf(c).name}</span>
+              <h2>{c.name}</h2>
+              {c.aka && <p class="small muted aka">{c.aka}</p>}
+              <p class="small">{c.summary.split('. ')[0]}.</p>
+              <span class="cc-foot"><span>{n} video{n > 1 ? 's' : ''}</span><Icon name="arrow" /></span>
+            </a>
+          );
+        }))}
+      </div>
+      <p class="small muted" data-empty hidden>No match. Call or WhatsApp to ask about your problem.</p>
+      <div class="tile t-indigo nl">
+        <div>
+          <h2>Don’t see your problem?</h2>
+          <p>This list follows the clinic’s video library. Physiotherapy helps with many more conditions. Call or WhatsApp to ask.</p>
+        </div>
+        <div class="btns">
+          <a class="btn btn--white" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call {site.phone.display}</a>
+          <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</LayoutC>
+<style>
+  .ttl { margin-top: 0.8rem; }
+  .lead { max-width: 62ch; }
+  .tools { display: grid; gap: 0.9rem; margin: 1.5rem 0 1.5rem; }
+  .tools p { margin: 0; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .cc { display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; color: var(--ink); transition: transform .15s, box-shadow .15s; scroll-margin-top: 120px; }
+  .cc:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgb(21 19 43 / .1); }
+  .cc[hidden] { display: none; }
+  .cc .tag { align-self: flex-start; }
+  .cc h2 { font-size: 1.2rem; margin: 0.4rem 0 0; letter-spacing: -0.015em; }
+  .aka { margin: 0; }
+  .cc p { margin: 0; }
+  .cc-foot { margin-top: auto; padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.88rem; color: var(--indigo-700); }
+  .cc-foot :global(svg) { width: 18px; height: 18px; }
+  .nl { margin-top: 2rem; display: grid; gap: 1.25rem; align-items: center; }
+  @media (min-width: 900px) { .nl { grid-template-columns: 1fr auto; } }
+  .nl p { color: #dcd9ff; margin: 0; }
+</style>

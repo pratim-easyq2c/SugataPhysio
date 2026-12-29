@@ -1,0 +1,108 @@
+---
+import LayoutB from '../../../layouts/LayoutB.astro';
+import Icon from '../../../components/Icon.astro';
+import VideoRow from '../../../components/b/VideoRow.astro';
+import { conditions, videosFor, regionOf, conditionsIn } from '../../../lib/content';
+import { site, whatsappLink } from '../../../data/site';
+import { vurl } from '../../../lib/versions';
+
+export function getStaticPaths() {
+  return conditions.map((c) => ({ params: { slug: c.slug }, props: { condition: c } }));
+}
+const { condition: c } = Astro.props;
+const vids = videosFor(c.slug);
+const bn = vids.filter((v) => v.lang === 'bn').length, hi = vids.length - bn;
+const region = regionOf(c);
+const related = conditionsIn(c.region).filter((x) => x.slug !== c.slug);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: c.name,
+  about: { '@type': 'MedicalCondition', name: c.name, ...(c.aka ? { alternateName: c.aka } : {}) },
+  audience: 'Patient', inLanguage: 'en-IN',
+};
+---
+<LayoutB title={`${c.name}: physiotherapy in Barasat`} description={`${c.summary} Physiotherapy for ${c.name.toLowerCase()} at ${site.clinic.name}, Barasat, with exercise videos in Bengali and Hindi.`} jsonLd={ld}>
+  <article>
+    <header class="sec head">
+      <div class="wrap">
+        <p class="crumbs small"><a href={vurl('b', '/conditions/')}>Conditions</a> <span aria-hidden="true">/</span> <a href={vurl('b', `/conditions/#${region.id}`)}>{region.name}</a></p>
+        <h1>{c.name}</h1>
+        {c.aka && <p class="aka">{c.aka}</p>}
+        <p class="standfirst measure">{c.summary}</p>
+      </div>
+    </header>
+
+    <div class="sec main">
+      <div class="wrap layout">
+        <div class="content">
+          <section>
+            <h2><span class="n">i.</span> How physiotherapy helps</h2>
+            <ul class="dash-list">{c.helps.map((h) => <li>{h}</li>)}</ul>
+          </section>
+          <section>
+            <h2><span class="n">ii.</span> Treatments used at the clinic</h2>
+            <p class="inline-list">{c.treatments.join(' · ')}</p>
+            <p class="small muted">Your treatment plan is decided after an assessment. Not every method suits every patient.</p>
+          </section>
+          <section>
+            <h2><span class="n">iii.</span> Watch: exercise & treatment videos</h2>
+            <ol class="playlist">{vids.map((v) => <VideoRow video={v} showCondition={false} />)}</ol>
+          </section>
+          <section class="callout">
+            <h3>See a doctor urgently if you have</h3>
+            <ul>{c.redFlags.map((f) => <li>{f}</li>)}</ul>
+          </section>
+        </div>
+
+        <aside class="side">
+          <div class="glance">
+            <p class="kicker">At a glance</p>
+            <dl>
+              <div><dt>Body area</dt><dd>{region.name}</dd></div>
+              <div><dt>Videos</dt><dd>{vids.length}{bn > 0 && ` · ${bn} Bengali`}{hi > 0 && ` · ${hi} Hindi`}</dd></div>
+              <div><dt>Clinic</dt><dd>{site.practitioner.name}, {site.practitioner.qualification}<br />{site.clinic.street}, Barasat</dd></div>
+            </dl>
+            <div class="btns col">
+              <a class="btn btn--ink" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call to book</a>
+              <a class="btn btn--wa" href={whatsappLink(`Hello, I would like to book physiotherapy for ${c.name.toLowerCase()}.`)} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+            </div>
+            <p class="small muted">{site.hoursNote}</p>
+          </div>
+          {related.length > 0 && (
+            <div class="related">
+              <p class="kicker">Also in {region.name.toLowerCase()}</p>
+              <ul>{related.map((r) => <li><a href={vurl('b', `/conditions/${r.slug}/`)}>{r.name}</a></li>)}</ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </article>
+</LayoutB>
+<style>
+  .head { padding-bottom: 2.5rem; }
+  .crumbs { margin-bottom: 2rem; color: var(--ink-soft); }
+  .crumbs a { color: var(--ink-soft); }
+  .head h1 { max-width: 18ch; font-size: clamp(2.3rem, 5.5vw, 4.2rem); }
+  .aka { font: italic 400 1.2rem/1.4 var(--serif); color: var(--terra); margin-top: -0.2rem; }
+  .main { border-top: 1px solid var(--rule); padding-top: 3rem; }
+  .layout { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 5rem; } }
+  .content section { margin-bottom: 3rem; }
+  .content h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 1rem; }
+  .n { font-style: italic; color: var(--terra); margin-right: 0.3rem; }
+  .inline-list { font: 400 1.2rem/1.6 var(--serif); }
+  .playlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .side { display: grid; gap: 2rem; align-content: start; }
+  @media (min-width: 960px) { .side { position: sticky; top: 100px; align-self: start; } }
+  .glance { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .glance dl { margin: 0 0 1.25rem; }
+  .glance dl > div { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  .glance dt { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  .glance dd { margin: 0.15rem 0 0; }
+  .col { flex-direction: column; }
+  .col .btn { width: 100%; }
+  .glance > p { margin-top: 0.75rem; }
+  .related ul { list-style: none; padding: 0; margin: 0; }
+  .related li { border-bottom: 1px solid var(--rule); }
+  .related a { display: block; padding: 0.55rem 0; text-decoration: none; font-family: var(--serif); font-size: 1.05rem; }
+</style>

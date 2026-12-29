@@ -1,0 +1,87 @@
+---
+import LayoutC from '../../../layouts/LayoutC.astro';
+import Icon from '../../../components/Icon.astro';
+import VideoCardC from '../../../components/c/VideoCardC.astro';
+import { tintOf } from '../../../components/c/tint';
+import { conditions, videosFor, regionOf, conditionsIn } from '../../../lib/content';
+import { site, whatsappLink } from '../../../data/site';
+import { vurl } from '../../../lib/versions';
+
+export function getStaticPaths() {
+  return conditions.map((c) => ({ params: { slug: c.slug }, props: { condition: c } }));
+}
+const { condition: c } = Astro.props;
+const vids = videosFor(c.slug);
+const region = regionOf(c);
+const tint = tintOf[c.region];
+const related = conditionsIn(c.region).filter((x) => x.slug !== c.slug);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: c.name,
+  about: { '@type': 'MedicalCondition', name: c.name, ...(c.aka ? { alternateName: c.aka } : {}) },
+  audience: 'Patient', inLanguage: 'en-IN',
+};
+---
+<LayoutC title={`${c.name}: physiotherapy in Barasat`} description={`${c.summary} Physiotherapy for ${c.name.toLowerCase()} at ${site.clinic.name}, Barasat, with exercise videos in Bengali and Hindi.`} jsonLd={ld}>
+  <div class="wrap">
+    <header class={`tile t-${tint} band`}>
+      <p class="crumbs small"><a href={vurl('c', '/conditions/')}>Conditions</a> › <a href={vurl('c', `/conditions/#${region.id}`)}>{region.name}</a></p>
+      <h1>{c.name}</h1>
+      {c.aka && <p class="aka">{c.aka}</p>}
+      <p class="sum">{c.summary}</p>
+      <div class="btns">
+        <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Book an assessment</a>
+        <a class="btn btn--wa" href={whatsappLink(`Hello, I would like to book physiotherapy for ${c.name.toLowerCase()}.`)} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+      </div>
+    </header>
+
+    <nav class="otp chips scroll" aria-label="On this page">
+      <a href="#helps">How it helps</a><a href="#treatments">Treatments</a><a href="#videos">Videos ({vids.length})</a><a href="#doctor">When to see a doctor</a>
+    </nav>
+
+    <div class="cols">
+      <section id="helps" class="tile">
+        <h2>How physiotherapy helps</h2>
+        <ul class="checks">{c.helps.map((h) => <li>{h}</li>)}</ul>
+      </section>
+      <section id="treatments" class={`tile t-${tint}`}>
+        <h2>Treatments used at the clinic</h2>
+        <ul class="pills">{c.treatments.map((t) => <li>{t}</li>)}</ul>
+        <p class="small note">Your treatment plan is decided after an assessment. Not every method suits every patient.</p>
+      </section>
+    </div>
+
+    <section id="videos" class="sec vids">
+      <h2>Watch: exercise & treatment videos</h2>
+      <div class="vgrid">{vids.map((v) => <VideoCardC video={v} />)}</div>
+    </section>
+
+    <section id="doctor" class="alert">
+      <h3>See a doctor urgently if you have</h3>
+      <ul>{c.redFlags.map((f) => <li>{f}</li>)}</ul>
+    </section>
+
+    {related.length > 0 && (
+      <section class="sec rel">
+        <h2>Also in {region.name.toLowerCase()}</h2>
+        <div class="chips">{related.map((r) => <a href={vurl('c', `/conditions/${r.slug}/`)}>{r.name}</a>)}</div>
+      </section>
+    )}
+  </div>
+</LayoutC>
+<style>
+  .band { margin-top: 1rem; padding: clamp(1.75rem, 4vw, 3rem); box-shadow: none; }
+  .crumbs a { color: inherit; font-weight: 700; }
+  .band h1 { color: var(--ink); max-width: 20ch; margin-top: 1rem; }
+  .aka { font-weight: 700; margin-top: -0.2rem; }
+  .sum { font-size: 1.15rem; color: var(--ink); max-width: 60ch; margin-bottom: 1.5rem; }
+  .otp { margin: 1.25rem 0; position: sticky; top: 78px; z-index: 5; padding-block: 0.25rem; }
+  .cols { display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1.2fr 1fr; } }
+  .cols section { scroll-margin-top: 140px; }
+  .cols .t-lilac, .cols .t-sky, .cols .t-peach, .cols .t-sun, .cols .t-mint { box-shadow: none; }
+  .note { margin: 1rem 0 0; }
+  .vids { scroll-margin-top: 140px; padding-bottom: 1.5rem; }
+  .vgrid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  #doctor { scroll-margin-top: 140px; }
+  .rel { padding-top: 2.5rem; }
+</style>

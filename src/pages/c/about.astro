@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import LayoutC from '../../layouts/LayoutC.astro';
+import Icon from '../../components/Icon.astro';
+import { site, whatsappLink } from '../../data/site';
+import { videos, totalViews, firstVideoYear, regions, conditions } from '../../lib/content';
+import { vurl } from '../../lib/versions';
+import portraitImg from '../../assets/photos/sugata-portrait.jpg';
+import clinicImg from '../../assets/photos/clinic-treatment-room.jpg';
+const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.practitioner.name, jobTitle: site.practitioner.role,
+  hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'Bachelor of Physiotherapy (B.P.T.)' },
+  worksFor: { '@type': 'MedicalBusiness', name: site.clinic.name }, sameAs: [site.youtube.url] };
+---
+<LayoutC title={`About ${site.practitioner.name}, ${site.practitioner.qualification}`} description={`${site.practitioner.name}, ${site.practitioner.qualification}, physiotherapist at ${site.clinic.name}, Barasat. Teaches exercises in Bengali and Hindi on YouTube.`} jsonLd={ld} ogImage={portraitImg.src}>
+  <section class="wrap bento">
+    <div class="tile b-intro">
+      <span class="tag">About</span>
+      <h1>{site.practitioner.name}, {site.practitioner.qualification}</h1>
+      <p class="lead">Physiotherapist at {site.clinic.name}, {site.clinic.street}, Barasat.</p>
+      <p>{site.practitioner.name} holds a Bachelor of Physiotherapy (B.P.T.). At his clinic in Barasat he treats people of all ages: everyday aches like neck and back pain, frozen shoulder and knee arthritis; recovery after knee replacement, ACL surgery and fractures; nerve conditions such as Bell’s palsy, foot drop and vertigo; breathing problems; and children with cerebral palsy.</p>
+      <p>Treatment at the clinic combines exercise therapy with electrotherapy (IFT, ultrasound, TENS, short-wave diathermy, LASER), traction and heat. His videos show many of these step by step, with a strong focus on exercises patients can do correctly at home.</p>
+      <div class="btns">
+        <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call {site.phone.display}</a>
+        <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+      </div>
+    </div>
+    <figure class="tile b-photo"><Image src={portraitImg} alt={`Portrait of ${site.practitioner.name}`} widths={[320, 480]} sizes="(min-width: 900px) 380px, 90vw" loading="eager" /></figure>
+    <div class="tile t-mint st"><strong>{videos.length}</strong><span>free videos on YouTube</span></div>
+    <div class="tile t-lilac st"><strong>{Math.floor(totalViews / 1000)}k+</strong><span>video views</span></div>
+    <div class="tile t-sky st"><strong>{conditions.length}</strong><span>conditions explained</span></div>
+    <div class="tile t-peach st"><strong>{site.google.rating}★</strong><span>Google rating ({site.google.reviews} reviews)</span></div>
+  </section>
+  <section class="sec">
+    <div class="wrap teach">
+      <div class="tile t-indigo">
+        <span class="tag tg">Teaching patients since {firstVideoYear}</span>
+        <h2>Exercises explained in your language</h2>
+        <p>Exercises only help when they are done regularly and correctly. Since {firstVideoYear} the clinic’s YouTube channel has published step-by-step videos by {site.practitioner.name}, first in Bengali and since 2024 also in Hindi, so patients and families can follow along at home.</p>
+        <p>The channel now covers {regions.length} areas of the body, from the neck and spine to breathing exercises and pelvic floor training.</p>
+        <div class="btns">
+          <a class="btn btn--white" href={vurl('c', '/videos/')}>Browse the video library <Icon name="arrow" /></a>
+          <a class="btn btn--soft" href={site.youtube.url} target="_blank" rel="noopener">YouTube channel ↗</a>
+        </div>
+      </div>
+      <figure class="tile ph"><Image src={clinicImg} alt="The treatment room at the clinic" widths={[600, 1180]} sizes="(min-width: 900px) 560px, 100vw" /></figure>
+    </div>
+  </section>
+</LayoutC>
+<style>
+  .bento { display: grid; gap: 1rem; padding-top: 1rem; }
+  @media (min-width: 900px) { .bento { grid-template-columns: repeat(4, 1fr); } .b-intro { grid-column: 1 / 4; } .b-photo { grid-column: 4; } }
+  .b-intro h1 { margin-top: 0.8rem; }
+  .b-intro p:not(.lead) { max-width: 70ch; }
+  .b-photo { margin: 0; padding: 0; overflow: hidden; position: relative; min-height: 340px; }
+  .b-photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .st { display: grid; gap: 0.2rem; box-shadow: none; font-weight: 650; }
+  .st strong { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+  @media (max-width: 899px) { .bento { grid-template-columns: 1fr 1fr; } .b-intro, .b-photo { grid-column: 1 / -1; } }
+  .teach { display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .teach { grid-template-columns: 1.1fr 1fr; } }
+  .teach .t-indigo p { color: #dcd9ff; }
+  .tg { background: rgb(255 255 255 / 0.14); color: #fff; margin-bottom: 0.8rem; }
+  .ph { margin: 0; padding: 0; overflow: hidden; position: relative; min-height: 300px; }
+  .ph :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style>

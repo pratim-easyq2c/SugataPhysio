@@ -1,0 +1,114 @@
+---
+// Version C (Modern) layout: floating rounded header, compact footer, app-style bottom tab bar on phones.
+import '../styles/c.css';
+import SeoHead from '../components/shared/SeoHead.astro';
+import VersionSwitch from '../components/shared/VersionSwitch.astro';
+import VideoScripts from '../components/shared/VideoScripts.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink, fullAddress } from '../data/site';
+import { vurl, pagePath } from '../lib/versions';
+
+interface Props { title: string; description: string; ogImage?: string; jsonLd?: Record<string, unknown> }
+const props = Astro.props;
+const here = pagePath(Astro.url.pathname);
+const nav = [
+  { href: '/conditions/', label: 'Conditions' },
+  { href: '/videos/', label: 'Videos' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const is = (p: string) => (p === '/' ? here === '/' : here.startsWith(p));
+const year = new Date().getFullYear();
+const gridIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead {...props} themeColor="#3a2fb8" noindex />
+  </head>
+  <body>
+    <a class="visually-hidden" href="#main">Skip to content</a>
+    <VersionSwitch current="c" />
+    <header class="hdr">
+      <div class="wrap hdr-in">
+        <a class="logo" href={vurl('c', '/')}>
+          <span class="mark" aria-hidden="true">R</span>
+          <span class="lt"><strong>Rathtala Physiotherapy</strong><span>Barasat</span></span>
+        </a>
+        <nav class="topnav" aria-label="Main">
+          {nav.map((n) => <a href={vurl('c', n.href)} aria-current={is(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <a class="btn btn--primary hdr-cta" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Book: {site.phone.display}</a>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="ftr">
+      <div class="wrap">
+        <div class="ftr-card">
+          <div>
+            <p class="ftr-name">{site.clinic.name}</p>
+            <p class="muted">{fullAddress()}</p>
+            <div class="btns">
+              <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> {site.phone.display}</a>
+              <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+            </div>
+          </div>
+          <ul class="ftr-links">
+            <li><a href={vurl('c', '/conditions/')}>Conditions we treat</a></li>
+            <li><a href={vurl('c', '/videos/')}>Video library</a></li>
+            <li><a href={vurl('c', '/about/')}>About {site.practitioner.name}</a></li>
+            <li><a href={vurl('c', '/contact/')}>Contact & directions</a></li>
+            <li><a href={vurl('c', '/privacy/')}>Privacy</a></li>
+            <li><a href={site.youtube.url} target="_blank" rel="noopener">YouTube channel ↗</a></li>
+          </ul>
+        </div>
+        <p class="small muted disc">The information on this website is general education, not a diagnosis. Please consult a qualified professional about your own condition. In an emergency call 112. © {year} {site.clinic.name}</p>
+      </div>
+    </footer>
+
+    <nav class="tabs" aria-label="App navigation">
+      <a href={vurl('c', '/')} aria-current={is('/') ? 'page' : undefined}><Icon name="home" /><span>Home</span></a>
+      <a href={vurl('c', '/conditions/')} aria-current={is('/conditions/') ? 'page' : undefined}><Fragment set:html={gridIcon} /><span>Conditions</span></a>
+      <a href={vurl('c', '/videos/')} aria-current={is('/videos/') ? 'page' : undefined}><Icon name="video" /><span>Videos</span></a>
+      <a href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /><span>WhatsApp</span></a>
+      <a class="tab-call" href={`tel:${site.phone.tel}`}><Icon name="phone" /><span>Call</span></a>
+    </nav>
+    <VideoScripts />
+  </body>
+</html>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; padding-block: 0.6rem; background: linear-gradient(var(--bg) 70%, rgb(243 244 250 / 0)); }
+  .hdr-in { display: flex; align-items: center; gap: 1rem; background: rgb(255 255 255 / 0.9); backdrop-filter: blur(10px); border-radius: 999px; padding: 0.45rem 0.5rem 0.45rem 0.6rem; box-shadow: var(--shadow); max-width: calc(var(--max) - 2rem); }
+  .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); margin-right: auto; }
+  .mark { width: 40px; height: 40px; border-radius: 12px; background: var(--indigo); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.15rem; }
+  .lt { display: grid; line-height: 1.1; }
+  .lt strong { font-size: 0.98rem; letter-spacing: -0.01em; }
+  .lt span { font-size: 0.76rem; color: var(--ink-soft); }
+  .topnav { display: flex; gap: 0.2rem; }
+  .topnav a { text-decoration: none; color: var(--ink); font-weight: 650; font-size: 0.95rem; padding: 0.6rem 0.9rem; border-radius: 999px; }
+  .topnav a:hover { background: var(--bg); }
+  .topnav a[aria-current='page'] { background: var(--indigo-50); color: var(--indigo-700); }
+  .hdr-cta { min-height: 44px; padding-inline: 1.1rem; font-size: 0.92rem; }
+  @media (max-width: 899px) { .topnav, .hdr-cta { display: none; } .hdr-in { border-radius: 20px; } }
+
+  .ftr { padding: 3rem 0 2rem; }
+  .ftr-card { display: grid; gap: 2rem; background: var(--surface); border-radius: var(--r-lg); padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: var(--shadow); }
+  @media (min-width: 800px) { .ftr-card { grid-template-columns: 1.3fr 1fr; } }
+  .ftr-name { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+  .ftr-links { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.5rem; align-content: start; }
+  .ftr-links a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .ftr-links a:hover { color: var(--indigo); }
+  .disc { margin-top: 1.25rem; text-align: center; }
+
+  .tabs { display: none; }
+  @media (max-width: 899px) {
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0.6rem; right: 0.6rem; bottom: 0.6rem; z-index: 70; background: rgb(21 19 43 / 0.96); border-radius: 22px; padding: 0.35rem; box-shadow: 0 10px 30px rgb(21 19 43 / .3); }
+    .tabs a { display: grid; justify-items: center; gap: 0.15rem; padding: 0.45rem 0.2rem; color: #c9c7dd; text-decoration: none; font-size: 0.7rem; font-weight: 700; border-radius: 16px; min-height: 52px; align-content: center; }
+    .tabs a[aria-current='page'] { color: #fff; background: rgb(255 255 255 / 0.1); }
+    .tabs :global(svg) { width: 22px; height: 22px; }
+    .tabs .tab-call { background: var(--indigo); color: #fff; }
+  }
+</style>

@@ -7,5 +7,6 @@ export default defineConfig({
   site: 'https://pratim-easyq2c.github.io',
   base: '/SugataPhysio',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  // Design variants (/b/, /c/) and the compare page are noindex and left out of the sitemap (D-007).
+  integrations: [sitemap({ filter: (page) => !/\/SugataPhysio\/(b|c|compare)\//.test(page) })],
 });

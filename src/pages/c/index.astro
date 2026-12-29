@@ -1,0 +1,235 @@
+---
+import { Image } from 'astro:assets';
+import LayoutC from '../../layouts/LayoutC.astro';
+import Icon from '../../components/Icon.astro';
+import VideoCardC from '../../components/c/VideoCardC.astro';
+import { tintOf } from '../../components/c/tint';
+import { site, whatsappLink, fullAddress } from '../../data/site';
+import { treatmentGroups } from '../../data/treatments';
+import { regions, conditions, conditionsIn, videoCountIn, videosFor, topVideos, videos, totalViews, firstVideoYear } from '../../lib/content';
+import { vurl } from '../../lib/versions';
+import heroImg from '../../assets/photos/sugata-standing-welcome.jpg';
+import portraitImg from '../../assets/photos/sugata-portrait.jpg';
+import clinicImg from '../../assets/photos/clinic-treatment-room.jpg';
+const featured = topVideos(8);
+const searchIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+const tgTints = ['lilac', 'peach', 'mint', 'sky'];
+// Until the visitor types, show only the conditions with the most videos.
+const popular = new Set([...conditions].sort((a, b) => videosFor(b.slug).length - videosFor(a.slug).length).slice(0, 8).map((c) => c.slug));
+---
+<LayoutC
+  title={`Physiotherapy in Barasat: ${site.practitioner.name}, ${site.practitioner.qualification}`}
+  description={`${site.clinic.name}, ${fullAddress()}. Physiotherapy for neck & back pain, frozen shoulder, knee pain, post-surgery rehab, vertigo and more, with ${videos.length} free exercise videos in Bengali and Hindi.`}
+  ogImage={heroImg.src}
+>
+  <!-- BENTO HERO -->
+  <section class="wrap hero">
+    <div class="tile t-indigo h-main">
+      <span class="tag h-tag">Physiotherapy & rehabilitation · Barasat</span>
+      <h1>Move with less pain. Care from a physiotherapist close to home.</h1>
+      <p class="h-lead">{site.practitioner.name}, {site.practitioner.qualification}, treats pain, stiffness and recovery after surgery or illness at {site.clinic.name}, {site.clinic.street}, Barasat.</p>
+      <div class="btns">
+        <a class="btn btn--white" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call {site.phone.display}</a>
+        <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+      </div>
+    </div>
+    <figure class="tile h-photo">
+      <Image src={heroImg} alt={`${site.practitioner.name}, physiotherapist, at Rathtala Physiotherapy & Rehabilitation Centre`} widths={[360, 576]} sizes="(min-width: 900px) 330px, 90vw" loading="eager" fetchpriority="high" />
+      <figcaption><strong>{site.practitioner.name}</strong><span>{site.practitioner.qualification}, {site.practitioner.role}</span></figcaption>
+    </figure>
+    <a class="tile t-peach h-stat" href={site.google.mapsUrl} target="_blank" rel="noopener">
+      <span class="big">{site.google.rating}<span aria-hidden="true"> ★</span></span>
+      <span>on Google · {site.google.reviews} reviews</span>
+    </a>
+    <a class="tile t-mint h-stat" href={vurl('c', '/videos/')}>
+      <span class="big">{videos.length}</span>
+      <span>free exercise videos, {Math.floor(totalViews / 1000)}k+ views</span>
+    </a>
+    <div class="tile t-sun h-stat">
+      <span class="big langs">বাংলা · हिन्दी</span>
+      <span>and English</span>
+    </div>
+  </section>
+
+  <!-- TASK FIRST: search + areas -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h2>Where does it hurt?</h2>
+          <p class="muted">Search, or choose an area to read about common problems, how physiotherapy helps, and watch exercise videos from the clinic.</p>
+        </div>
+      </div>
+      <div class="finder tile" id="finder">
+        <label class="visually-hidden" for="q">Search conditions</label>
+        <div class="search"><Fragment set:html={searchIcon} /><input id="q" type="search" placeholder="Try “knee”, “vertigo” or “back pain”" autocomplete="off" data-search /></div>
+        <p class="pop-label small muted">Most viewed topics</p>
+        <ul class="results">
+          {conditions.map((c) => (
+            <li class={popular.has(c.slug) ? "pop" : undefined} data-item data-text={`${c.name} ${c.aka ?? ''} ${c.summary}`.toLowerCase()}><a href={vurl('c', `/conditions/${c.slug}/`)}><span class={`dot d-${tintOf[c.region]}`} aria-hidden="true"></span>{c.name}</a></li>
+          ))}
+        </ul>
+        <p class="small muted" data-empty hidden>No match. Call or WhatsApp to ask about your problem.</p>
+      </div>
+      <div class="areas">
+        {regions.map((r) => (
+          <a class={`tile area t-${tintOf[r.id]}`} href={vurl('c', `/conditions/#${r.id}`)}>
+            <span class="a-count">{videoCountIn(r.id)} videos</span>
+            <h3>{r.name}</h3>
+            <span class="a-list">{conditionsIn(r.id).map((c) => c.name.split(' & ')[0].split(' (')[0]).join(' · ')}</span>
+            <span class="a-go" aria-hidden="true"><Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS bento -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h2>Hands-on care, exercise and the right equipment</h2>
+          <p class="muted">Treatment combines exercise therapy, which you can continue at home, with electrotherapy, traction and heat where they help. Every method listed is shown in the clinic’s own videos.</p>
+        </div>
+      </div>
+      <div class="tbento">
+        <figure class="tile tb-photo">
+          <Image src={clinicImg} alt="Treatment room at Rathtala Physiotherapy with a treatment couch and electrotherapy machines" widths={[600, 1180]} sizes="(min-width: 900px) 580px, 100vw" />
+          <figcaption>Treatment room at the clinic, Rathtala Road, Barasat</figcaption>
+        </figure>
+        {treatmentGroups.map((g, i) => (
+          <div class={`tile t-${tgTints[i]}`}>
+            <h3>{g.name}</h3>
+            <ul class="pills">{g.items.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS carousel -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h2>Free exercise videos in Bengali and Hindi</h2>
+          <p class="muted">Since {firstVideoYear}, the clinic has published {videos.length} videos explaining exercises and treatments step by step, watched more than {Math.floor(totalViews / 1000)},000 times.</p>
+        </div>
+        <a class="btn btn--soft" href={vurl('c', '/videos/')}>See all {videos.length} <Icon name="arrow" /></a>
+      </div>
+      <ul class="rail" aria-label="Most watched videos">
+        {featured.map((v) => <li><VideoCardC video={v} /></li>)}
+      </ul>
+      <p class="small muted">Videos are for general education. Ask before starting new exercises if you have a medical condition. <a href={site.youtube.url} target="_blank" rel="noopener">Subscribe on YouTube ↗</a></p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="tile about">
+        <Image src={portraitImg} alt={`Portrait of ${site.practitioner.name}`} widths={[240, 480]} sizes="200px" class="ab-img" />
+        <div>
+          <span class="tag">Your physiotherapist</span>
+          <h2>{site.practitioner.name}, {site.practitioner.qualification}</h2>
+          <p>{site.practitioner.name} is the physiotherapist at {site.clinic.name} in Barasat. He has a Bachelor of Physiotherapy (B.P.T.) and treats patients of all ages, from back and joint pain to rehabilitation after surgery, nerve conditions and breathing problems.</p>
+          <p>He also teaches. His YouTube channel explains exercises in Bengali and Hindi, so patients can continue their recovery correctly at home.</p>
+          <a class="btn btn--soft" href={vurl('c', '/about/')}>More about Sugata <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT: steps + map -->
+  <section class="sec">
+    <div class="wrap visit">
+      <div class="tile">
+        <h2>Visit the clinic</h2>
+        <ol class="steps">
+          <li><span class="sn">1</span><div><strong>Call or WhatsApp</strong><span class="muted">{site.phone.display}. {site.hoursNote}</span></div></li>
+          <li><span class="sn">2</span><div><strong>Bring your reports</strong><span class="muted">Prescription, X-ray or MRI reports, and a list of your medicines.</span></div></li>
+          <li><span class="sn">3</span><div><strong>Come to the clinic</strong><span class="muted">{site.clinic.name}, {fullAddress()}</span></div></li>
+        </ol>
+        <div class="btns">
+          <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call to book</a>
+          <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+          <a class="btn btn--soft" href={site.google.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> Directions</a>
+        </div>
+      </div>
+      <iframe class="map" src={site.google.embedUrl} title="Map: Rathtala Physiotherapy & Rehabilitation Centre, Barasat" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</LayoutC>
+<script>
+  const f = document.getElementById('finder'); const q = f?.querySelector('input');
+  q?.addEventListener('input', () => f!.classList.toggle('has-q', q.value.trim() !== ''));
+</script>
+
+<style>
+  .hero { display: grid; gap: 1rem; padding-top: 1rem; }
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: 1.55fr 1fr 0.9fr; grid-template-rows: auto auto auto; }
+    .h-main { grid-row: 1 / 4; }
+    .h-photo { grid-column: 2; grid-row: 1 / 4; }
+  }
+  .h-main h1 { font-size: clamp(2rem, 3.7vw, 3.1rem); text-wrap: balance; }
+  .h-main { padding: clamp(1.75rem, 4vw, 3rem); display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; background: radial-gradient(120% 120% at 100% 0%, #5446e0 0%, var(--indigo) 45%, var(--indigo-700) 100%); }
+  .h-tag { background: rgb(255 255 255 / 0.14); color: #fff; align-self: flex-start; margin-bottom: 0.75rem; }
+  .h-main h1 { color: #fff; }
+  .h-lead { color: #dcd9ff; font-size: 1.1rem; max-width: 46ch; margin-bottom: 1.5rem; }
+  .h-photo { margin: 0; padding: 0; overflow: hidden; position: relative; min-height: 360px; }
+  .h-photo :global(img) { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .h-photo figcaption { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(6px); border-radius: 16px; padding: 0.65rem 0.9rem; display: grid; line-height: 1.25; }
+  .h-photo figcaption span { font-size: 0.85rem; color: var(--ink-soft); }
+  .h-stat { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.2rem; text-decoration: none; font-weight: 650; min-height: 120px; box-shadow: none; }
+  .h-stat .big { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .h-stat .big.langs { font-size: 1.7rem; letter-spacing: 0; }
+  a.h-stat:hover { filter: brightness(0.97); }
+  @media (max-width: 899px) { .hero { grid-template-columns: 1fr 1fr; } .h-main, .h-photo { grid-column: 1 / -1; } .h-photo { min-height: 340px; } .h-photo :global(img) { object-position: 50% 20%; } .h-stat:last-child { grid-column: 1 / -1; } }
+
+  .finder { margin-bottom: 1.25rem; }
+  .pop-label { margin: 1rem 0 0; }
+  .finder.has-q .pop-label { display: none; }
+  .finder:not(.has-q) .results li:not(.pop) { display: none; }
+  .results { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .results a { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; color: var(--ink); font-weight: 650; font-size: 0.9rem; padding: 0.5rem 0.85rem; min-height: 40px; border-radius: 999px; background: var(--bg); }
+  .results a:hover { background: var(--indigo-50); color: var(--indigo-700); }
+  .results li[hidden] { display: none; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .d-lilac { background: #8b74f0; } .d-sky { background: #4c8fe0; } .d-peach { background: #f08a58; } .d-sun { background: #e0b020; } .d-mint { background: #3fb67c; }
+  [data-empty] { margin: 0.75rem 0 0; }
+
+  .areas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  @media (min-width: 900px) { .areas { grid-template-columns: repeat(3, 1fr); } }
+  .area { position: relative; display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; min-height: 170px; box-shadow: none; transition: transform .15s; }
+  .area:hover { transform: translateY(-3px); }
+  .area h3 { font-size: 1.25rem; color: var(--ink); margin: 0.2rem 0 0; }
+  .a-count { font-size: 0.8rem; font-weight: 700; }
+  .a-list { font-size: 0.88rem; font-weight: 550; max-width: 85%; }
+  .a-go { position: absolute; right: 1.1rem; bottom: 1.1rem; width: 38px; height: 38px; border-radius: 50%; background: rgb(255 255 255 / 0.75); display: grid; place-items: center; color: var(--ink); }
+  .a-go :global(svg) { width: 18px; height: 18px; }
+
+  .tbento { display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .tbento { grid-template-columns: repeat(4, 1fr); } .tb-photo { grid-column: 1 / 3; grid-row: 1 / 3; } }
+  .tb-photo { margin: 0; padding: 0; overflow: hidden; position: relative; min-height: 280px; }
+  .tb-photo :global(img) { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .tb-photo figcaption { position: absolute; left: 0.75rem; bottom: 0.75rem; background: rgb(255 255 255 / 0.92); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.85rem; font-weight: 600; }
+  .tbento .tile:not(.tb-photo) { box-shadow: none; }
+
+  .rail { list-style: none; margin: 0 calc(-1 * clamp(1rem, 3.5vw, 2rem)); padding: 0.25rem clamp(1rem, 3.5vw, 2rem) 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 300px); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(1rem, 3.5vw, 2rem); }
+  .rail li { scroll-snap-align: start; }
+
+  .about { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 800px) { .about { grid-template-columns: 200px 1fr; padding: 2.5rem; } }
+  .about :global(.ab-img) { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 6px solid var(--indigo-50); }
+  .about h2 { margin-top: 0.6rem; }
+  .about p { max-width: 65ch; }
+
+  .visit { display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .visit { grid-template-columns: 1fr 1fr; } }
+  .steps { list-style: none; padding: 0; margin: 1.25rem 0 1.5rem; display: grid; gap: 1rem; }
+  .steps li { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .steps li div { display: grid; gap: 0.1rem; }
+  .sn { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--indigo-50); color: var(--indigo-700); display: grid; place-items: center; font-weight: 800; }
+</style>

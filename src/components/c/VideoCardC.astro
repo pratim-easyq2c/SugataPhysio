@@ -1,0 +1,42 @@
+---
+// Version C: a colour-coded video card. The tint follows the body area; click plays inline.
+import Icon from '../Icon.astro';
+import { conditionBySlug } from '../../lib/content';
+import { tintOf } from './tint';
+interface Video { id: string; title: string; lang: string; duration: number; views: number; condition: string }
+interface Props { video: Video; attrs?: Record<string, string> }
+const { video, attrs = {} } = Astro.props;
+const mins = Math.floor(video.duration / 60), secs = String(video.duration % 60).padStart(2, '0');
+const cond = conditionBySlug(video.condition);
+const tint = cond ? tintOf[cond.region] : 'lilac';
+---
+<article class={`vc t-${tint}`} {...attrs}>
+  <lite-yt data-id={video.id} data-title={video.title}>
+    <button type="button" class="vc-btn" aria-label={`Play video: ${video.title} (${mins} min ${secs} s)`}>
+      <span class="vc-top">
+        <span class="vc-lang">{video.lang === 'hi' ? 'हिन्दी' : 'বাংলা'}</span>
+        <span class="vc-dur">{mins}:{secs}</span>
+      </span>
+      <span class="vc-title">{video.title}</span>
+      <span class="vc-cond">{cond?.name}</span>
+      <span class="vc-play"><Icon name="play" /></span>
+    </button>
+  </lite-yt>
+  <a class="vc-yt" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">Watch on YouTube ↗</a>
+</article>
+<style>
+  .vc { border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; min-height: 100%; }
+  .vc-btn { position: relative; display: flex; flex-direction: column; gap: 0.4rem; width: 100%; min-height: 210px; padding: 1.1rem 1.15rem 1.2rem; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .vc-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; }
+  .vc-lang { background: rgb(255 255 255 / 0.7); border-radius: 999px; padding: 0.2rem 0.6rem; }
+  .vc-dur { font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+  .vc-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-top: 0.6rem; max-width: 85%; color: var(--ink); }
+  .vc-cond { font-size: 0.85rem; font-weight: 600; max-width: 75%; }
+  .vc-play { position: absolute; right: 1rem; bottom: 1rem; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; transition: transform .15s, background .15s; }
+  .vc-play :global(svg) { width: 18px; height: 18px; margin-left: 2px; }
+  .vc-btn:hover .vc-play { transform: scale(1.08); background: var(--indigo); }
+  .vc-btn:focus-visible { outline-offset: -4px; }
+  .vc-yt { margin-top: auto; padding: 0.7rem 1.15rem; font-size: 0.85rem; font-weight: 700; color: inherit; background: rgb(255 255 255 / 0.55); text-decoration: none; }
+  .vc-yt:hover { text-decoration: underline; }
+  .vc :global(lite-yt iframe) { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; }
+</style>

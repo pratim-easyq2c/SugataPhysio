@@ -1,0 +1,27 @@
+---
+import LayoutC from '../../layouts/LayoutC.astro';
+import { site } from '../../data/site';
+---
+<LayoutC title="Privacy" description={`Privacy notice for the ${site.clinic.name} website.`}>
+  <section class="sec">
+    <div class="wrap">
+      <div class="tile prose">
+        <span class="tag">Last updated: 28 December 2026</span>
+        <h1>Privacy notice</h1>
+        <h2>What this website collects</h2>
+        <p>This website has no forms and no login, and it does not set its own cookies. It does not ask you for any personal information.</p>
+        <h2>Phone calls and WhatsApp</h2>
+        <p>If you call or send a WhatsApp message, the clinic receives your number and anything you choose to share. It uses this only to respond to you and arrange your appointment.</p>
+        <h2>Third-party content</h2>
+        <p>Videos are hosted on YouTube. A video only connects to YouTube (in privacy-enhanced mode) when you press play. Maps are provided by Google Maps. These services have their own privacy policies.</p>
+        <h2>Questions</h2>
+        <p>For any question about your information, contact {site.clinic.name} on {site.phone.display}.</p>
+      </div>
+    </div>
+  </section>
+</LayoutC>
+<style>
+  .prose { max-width: 760px; margin-inline: auto; }
+  .prose h1 { margin-top: 0.8rem; }
+  .prose h2 { font-size: 1.3rem; margin-top: 2rem; }
+</style>

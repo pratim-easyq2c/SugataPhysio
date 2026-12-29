@@ -1,0 +1,55 @@
+---
+import LayoutC from '../../layouts/LayoutC.astro';
+import Icon from '../../components/Icon.astro';
+import { site, whatsappLink, fullAddress } from '../../data/site';
+---
+<LayoutC title="Contact & directions" description={`Call ${site.phone.display} or WhatsApp to book physiotherapy at ${site.clinic.name}, ${fullAddress()}.`}>
+  <section class="sec">
+    <div class="wrap">
+      <span class="tag">Contact</span>
+      <h1 class="ttl">Book an appointment</h1>
+      <p class="lead">The quickest way is to call or send a WhatsApp message. Tell us briefly what the problem is and when you would like to come.</p>
+      <div class="actions">
+        <a class="tile t-indigo act" href={`tel:${site.phone.tel}`}><Icon name="phone" /><span class="ak">Call</span><span class="av">{site.phone.display}</span></a>
+        <a class="tile act wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /><span class="ak">WhatsApp</span><span class="av">Send a message</span></a>
+        <a class="tile t-peach act" href={site.google.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span class="ak">Directions</span><span class="av sm">{site.clinic.street}, Barasat</span></a>
+        <div class="tile t-sun act"><Icon name="clock" /><span class="ak">Timings</span><span class="av sm">{site.hoursNote}</span></div>
+      </div>
+      <div class="two">
+        <iframe class="map" src={site.google.embedUrl} title="Map: Rathtala Physiotherapy & Rehabilitation Centre, Barasat" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="stack">
+          <div class="tile">
+            <h2>What to bring</h2>
+            <ul class="checks">
+              <li>Any doctor’s prescription or referral</li>
+              <li>X-ray, MRI or other reports, and discharge papers after surgery</li>
+              <li>A list of the medicines you take</li>
+              <li>Loose, comfortable clothing</li>
+            </ul>
+          </div>
+          <div class="alert">
+            <h3>In an emergency</h3>
+            <p>For chest pain, sudden weakness of the face, arm or leg, slurred speech, severe breathlessness or a serious injury, go to the nearest hospital or call <strong>112</strong>.</p>
+          </div>
+          <p class="small muted">{site.clinic.name}, {fullAddress()}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</LayoutC>
+<style>
+  .ttl { margin-top: 0.8rem; }
+  .lead { max-width: 62ch; }
+  .actions { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1.75rem 0 1rem; }
+  .act { display: grid; gap: 0.2rem; text-decoration: none; min-height: 150px; align-content: end; box-shadow: none; transition: transform .15s; }
+  a.act:hover { transform: translateY(-3px); }
+  .act :global(svg) { width: 28px; height: 28px; margin-bottom: auto; }
+  .ak { font-weight: 700; font-size: 0.85rem; margin-top: 1.5rem; }
+  .av { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.2; }
+  .av.sm { font-size: 1.02rem; font-weight: 700; }
+  .wa { background: var(--wa); color: #fff; }
+  .two { display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .two { grid-template-columns: 1.2fr 1fr; } }
+  .stack { display: grid; gap: 1rem; align-content: start; }
+  .stack p { margin: 0; }
+</style>

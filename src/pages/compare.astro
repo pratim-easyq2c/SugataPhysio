@@ -1,0 +1,112 @@
+---
+// Side-by-side comparison of the three design versions (D-007). Not indexed.
+import { versions, vurl } from '../lib/versions';
+import { url } from '../lib/url';
+import { conditions } from '../lib/content';
+const pages = [
+  { path: '/', label: 'Home' },
+  { path: '/conditions/', label: 'Conditions' },
+  { path: '/conditions/frozen-shoulder/', label: 'A condition page (frozen shoulder)' },
+  { path: '/videos/', label: 'Video library' },
+  { path: '/about/', label: 'About' },
+  { path: '/contact/', label: 'Contact' },
+  { path: '/privacy/', label: 'Privacy' },
+];
+const allPaths = [...pages.map((p) => p.path), ...conditions.map((c) => `/conditions/${c.slug}/`)];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Compare designs | Rathtala Physiotherapy</title>
+  <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+</head>
+<body>
+  <header class="bar">
+    <h1>Compare the three designs</h1>
+    <label>Page
+      <select id="page">
+        {pages.map((p) => <option value={p.path}>{p.label}</option>)}
+      </select>
+    </label>
+    <div class="seg" role="group" aria-label="Screen size">
+      <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-view="phone" aria-pressed="false">Phone</button>
+    </div>
+    <a class="back" href={url('/')}>Back to the site</a>
+  </header>
+  <main class="cols" id="cols" data-view="desktop">
+    {versions.map((v) => (
+      <section class="col" data-prefix={v.prefix}>
+        <div class="col-head">
+          <div><strong>{v.id.toUpperCase()} · {v.name}</strong><span>{v.blurb}</span></div>
+          <a class="open" href={vurl(v.id, '/')} target="_blank" rel="noopener">Open ↗</a>
+        </div>
+        <div class="frame"><iframe title={`Design ${v.id.toUpperCase()}: ${v.name}`} loading="lazy"></iframe></div>
+      </section>
+    ))}
+  </main>
+  <script define:vars={{ base: url('/').replace(/\/$/, ''), allPaths }}>
+    const sel = document.getElementById('page');
+    const cols = document.getElementById('cols');
+    const params = new URLSearchParams(location.search);
+    const start = params.get('page');
+    if (start && allPaths.includes(start)) {
+      if (![...sel.options].some((o) => o.value === start)) sel.add(new Option(start, start));
+      sel.value = start;
+    }
+    const DESKTOP = 1366, PHONE = 390;
+    function layout() {
+      const phone = cols.dataset.view === 'phone';
+      document.querySelectorAll('.frame').forEach((fr) => {
+        const f = fr.querySelector('iframe');
+        const w = phone ? PHONE : DESKTOP;
+        const s = Math.min(1, fr.clientWidth / w);
+        const h = fr.clientHeight / s;
+        f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${s})`;
+      });
+    }
+    function load() {
+      const p = sel.value;
+      document.querySelectorAll('.col').forEach((c) => {
+        const src = base + c.dataset.prefix + p;
+        c.querySelector('iframe').src = src;
+        c.querySelector('.open').href = src;
+      });
+      const u = new URL(location.href); u.searchParams.set('page', p); history.replaceState(null, '', u);
+    }
+    sel.addEventListener('change', load);
+    document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cols.dataset.view = b.dataset.view; layout();
+    }));
+    addEventListener('resize', layout);
+    load(); layout();
+  </script>
+  <style is:global>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; display: flex; flex-direction: column; background: #16161d; color: #e9e9ef; font: 500 0.92rem/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid #2a2a35; }
+    .bar h1 { font-size: 1.05rem; margin: 0 auto 0 0; }
+    select { font: inherit; padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid #3a3a48; background: #23232d; color: #fff; margin-left: 0.4rem; }
+    .seg { display: inline-flex; background: #2a2a35; border-radius: 999px; padding: 3px; }
+    .seg button { font: inherit; border: 0; background: transparent; color: inherit; padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer; }
+    .seg button[aria-pressed='true'] { background: #fff; color: #16161d; }
+    a { color: #c9c4ff; }
+    .cols { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; padding: 0.75rem; min-height: 0; }
+    .col { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+    .col-head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: start; padding: 0.25rem 0.25rem 0.6rem; }
+    .col-head div { display: grid; }
+    .col-head span { color: #a9a9b8; font-size: 0.82rem; }
+    .open { white-space: nowrap; }
+    .frame { flex: 1; position: relative; overflow: hidden; border-radius: 10px; background: #fff; min-height: 300px; }
+    .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+    .cols[data-view='phone'] .frame { max-width: 390px; width: 100%; margin-inline: auto; }
+    @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } .frame { min-height: 70vh; } }
+    :focus-visible { outline: 2px solid #ffd166; outline-offset: 2px; }
+  </style>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<script>
+  // 1) <lite-yt data-id> : replace the button with the YouTube player on click (saves data on mobile).
+  class LiteYT extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('button')?.addEventListener('click', () => {
+        const id = this.dataset.id; if (!id) return;
+        this.replaceChildren(makePlayer(id, this.dataset.title));
+      }, { once: true });
+    }
+  }
+  function makePlayer(id: string, title?: string) {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    f.title = title || 'YouTube video';
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    return f;
+  }
+  if (!customElements.get('lite-yt')) customElements.define('lite-yt', LiteYT);
+
+  // 2) [data-play] buttons inside a [data-row]: open the player in that row's [data-slot] (playlist rows).
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-play]');
+    if (!btn) return;
+    const row = btn.closest<HTMLElement>('[data-row]'); const slot = row?.querySelector<HTMLElement>('[data-slot]');
+    if (!row || !slot) return;
+    const open = row.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+    slot.replaceChildren(...(open ? [makePlayer(btn.dataset.play!, btn.dataset.title)] : []));
+  });
+
+  // 3) Filters and search. [data-filter="key"] holds buttons[data-value]; input[data-search] matches data-text.
+  //    Items are [data-item] with data-<key> attributes; [data-group] hides when empty.
+  const state: Record<string, string> = {};
+  let query = '';
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-item]'));
+  const count = document.querySelector('[data-count]');
+  const apply = () => {
+    let n = 0;
+    items.forEach((it) => {
+      const show = Object.entries(state).every(([k, v]) => v === 'all' || (it.dataset[k] ?? '').split(' ').includes(v))
+        && (!query || (it.dataset.text ?? '').includes(query));
+      it.hidden = !show; if (show) n++;
+    });
+    document.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => { g.hidden = !g.querySelector('[data-item]:not([hidden])'); });
+    if (count) count.textContent = String(n);
+    const empty = document.querySelector<HTMLElement>('[data-empty]'); if (empty) empty.hidden = n > 0;
+  };
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((group) => {
+    state[group.dataset.filter!] = 'all';
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button'); if (!btn) return;
+      group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      state[group.dataset.filter!] = btn.dataset.value!; apply();
+    });
+  });
+  document.querySelectorAll<HTMLInputElement>('input[data-search]').forEach((input) => {
+    input.addEventListener('input', () => { query = input.value.trim().toLowerCase(); apply(); });
+  });
+</script>

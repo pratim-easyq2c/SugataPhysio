@@ -1,0 +1,66 @@
+---
+import LayoutB from '../../layouts/LayoutB.astro';
+import Icon from '../../components/Icon.astro';
+import { site, whatsappLink, fullAddress } from '../../data/site';
+---
+<LayoutB title="Contact & directions" description={`Call ${site.phone.display} or WhatsApp to book physiotherapy at ${site.clinic.name}, ${fullAddress()}.`}>
+  <section class="sec">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h1>Book an appointment</h1>
+      <p class="standfirst measure">The quickest way is to call or send a WhatsApp message. Tell us briefly what the problem is and when you would like to come.</p>
+      <div class="ways">
+        <a class="way" href={`tel:${site.phone.tel}`}>
+          <span class="w-k">Call</span>
+          <span class="w-v">{site.phone.display}</span>
+          <span class="w-a"><Icon name="phone" /> Tap to call</span>
+        </a>
+        <a class="way" href={whatsappLink()} target="_blank" rel="noopener">
+          <span class="w-k">WhatsApp</span>
+          <span class="w-v">Send a message</span>
+          <span class="w-a"><Icon name="chat" /> Opens WhatsApp</span>
+        </a>
+        <a class="way" href={site.google.mapsUrl} target="_blank" rel="noopener">
+          <span class="w-k">Address</span>
+          <span class="w-v sm">{site.clinic.street}, Barasat {site.clinic.pin}</span>
+          <span class="w-a"><Icon name="pin" /> Directions</span>
+        </a>
+      </div>
+      <p class="muted timing"><strong>Timings.</strong> {site.hoursNote}</p>
+    </div>
+  </section>
+  <iframe class="map full" src={site.google.embedUrl} title="Map: Rathtala Physiotherapy & Rehabilitation Centre, Barasat" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <section class="sec">
+    <div class="wrap two">
+      <div>
+        <h2>What to bring</h2>
+        <ul class="dash-list">
+          <li>Any doctor’s prescription or referral</li>
+          <li>X-ray, MRI or other reports, and discharge papers after surgery</li>
+          <li>A list of the medicines you take</li>
+          <li>Loose, comfortable clothing</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>In an emergency</h3>
+        <p>For chest pain, sudden weakness of the face, arm or leg, slurred speech, severe breathlessness or a serious injury, go to the nearest hospital or call <strong>112</strong>.</p>
+      </div>
+    </div>
+  </section>
+</LayoutB>
+<style>
+  .ways { display: grid; border-top: 1px solid var(--ink); margin-top: 3rem; }
+  @media (min-width: 900px) { .ways { grid-template-columns: repeat(3, 1fr); } }
+  .way { display: grid; gap: 0.4rem; padding: 1.5rem 1.25rem 1.75rem 0; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--rule); transition: background .15s; }
+  @media (min-width: 900px) { .way + .way { border-left: 1px solid var(--rule); padding-left: 1.5rem; } }
+  .way:hover { background: var(--paper-2); }
+  .w-k { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra); font-weight: 600; }
+  .w-v { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.15 var(--serif); }
+  .w-v.sm { font-size: clamp(1.3rem, 2.3vw, 1.6rem); }
+  .w-a { display: inline-flex; gap: 0.5rem; align-items: center; font-weight: 600; font-size: 0.92rem; margin-top: 0.4rem; }
+  .w-a :global(svg) { width: 18px; height: 18px; }
+  .timing { margin-top: 1.5rem; }
+  .full { display: block; height: 420px; }
+  .two { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,45 @@
+---
+// Shared <head> content for every design version: title, SEO, Open Graph and business JSON-LD.
+import { site } from '../../data/site';
+import { url } from '../../lib/url';
+import { pagePath } from '../../lib/versions';
+
+interface Props { title: string; description: string; ogImage?: string; jsonLd?: Record<string, unknown>; themeColor?: string; noindex?: boolean }
+const { title, description, ogImage, jsonLd, themeColor = '#0e5c5c', noindex = false } = Astro.props;
+// Design variants point their canonical at the original (A) page, so search engines index one copy.
+const canonical = new URL(url(pagePath(Astro.url.pathname)), Astro.site);
+const fullTitle = title.includes(site.clinic.shortName) ? title : `${title} | ${site.clinic.shortName}, Barasat`;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': ['MedicalBusiness', 'Physiotherapy'],
+  name: site.clinic.name,
+  url: new URL(url('/'), Astro.site).href,
+  telephone: site.phone.tel,
+  address: {
+    '@type': 'PostalAddress', streetAddress: site.clinic.street, addressLocality: site.clinic.locality,
+    addressRegion: site.clinic.state, postalCode: site.clinic.pin, addressCountry: site.clinic.country,
+  },
+  areaServed: ['Barasat', 'North 24 Parganas', 'Kolkata'],
+  founder: { '@type': 'Person', name: site.practitioner.name, jobTitle: `${site.practitioner.role} (${site.practitioner.qualification})` },
+  sameAs: [site.youtube.url],
+  knowsLanguage: ['bn', 'hi', 'en'],
+};
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+<link rel="sitemap" href={url('/sitemap-index.xml')} />
+<meta name="theme-color" content={themeColor} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site)} />}
+<meta property="og:locale" content="en_IN" />
+<script type="application/ld+json" set:html={JSON.stringify(business)} />
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

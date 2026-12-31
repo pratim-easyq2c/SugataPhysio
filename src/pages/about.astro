@@ -8,18 +8,25 @@ import { url } from '../lib/url';
 import portraitImg from '../assets/photos/sugata-portrait.jpg';
 import clinicImg from '../assets/photos/clinic-treatment-room.jpg';
 const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.practitioner.name, jobTitle: site.practitioner.role,
-  hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'Bachelor of Physiotherapy (B.P.T.)' },
+  hasCredential: { '@type': 'EducationalOccupationalCredential', name: site.practitioner.degree, recognizedBy: { '@type': 'CollegeOrUniversity', name: site.practitioner.university } },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: site.practitioner.university },
   worksFor: { '@type': 'MedicalBusiness', name: site.clinic.name }, sameAs: [site.youtube.url] };
 ---
-<Base title={`About ${site.practitioner.name}, ${site.practitioner.qualification}`} description={`${site.practitioner.name}, ${site.practitioner.qualification}, physiotherapist at ${site.clinic.name}, Barasat. Teaches exercises in Bengali and Hindi on YouTube.`} jsonLd={ld} ogImage={portraitImg.src}>
+<Base title={`About ${site.practitioner.name}, ${site.practitioner.qualification}`} description={`${site.practitioner.name}, ${site.practitioner.qualification} (RGUHS), consultant physiotherapist at ${site.clinic.name}, Barasat, since ${site.clinic.since}. Teaches exercises in Bengali and Hindi on YouTube.`} jsonLd={ld} ogImage={portraitImg.src}>
   <section class="section">
     <div class="container intro">
       <Image src={portraitImg} alt={`Portrait of ${site.practitioner.name}`} widths={[320, 480]} sizes="(min-width: 860px) 360px, 80vw" class="portrait" loading="eager" />
       <div>
         <p class="eyebrow">About</p>
         <h1>{site.practitioner.name}, {site.practitioner.qualification}</h1>
-        <p class="lead">Physiotherapist at {site.clinic.name}, {site.clinic.street}, Barasat.</p>
-        <p>{site.practitioner.name} holds a Bachelor of Physiotherapy (B.P.T.). At his clinic in Barasat he treats people of all ages: everyday aches like neck and back pain, frozen shoulder and knee arthritis; recovery after knee replacement, ACL surgery and fractures; nerve conditions such as Bell’s palsy, foot drop and vertigo; breathing problems; and children with cerebral palsy.</p>
+        <p class="lead">{site.practitioner.role} at {site.clinic.name}, {site.clinic.street}, Barasat. The clinic has been open since {site.clinic.since}.</p>
+        <dl class="creds">
+          <div><dt>Qualification</dt><dd>{site.practitioner.degree}, {site.practitioner.university}</dd></div>
+          <div><dt>Previously</dt><dd>Physiotherapist at {site.practitioner.formerly.join(' and ')}</dd></div>
+          <div><dt>Clinic</dt><dd>{site.clinic.name}, since {site.clinic.since}</dd></div>
+          <div><dt>Timings</dt><dd>{site.hours.morning} and {site.hours.evening}</dd></div>
+        </dl>
+        <p>At his clinic in Barasat he treats people of all ages: everyday aches like neck and back pain, frozen shoulder and knee arthritis; recovery after knee replacement, ACL surgery and fractures; nerve conditions such as Bell’s palsy, foot drop and vertigo; breathing problems; and children with cerebral palsy.</p>
         <p>Treatment at the clinic combines exercise therapy with electrotherapy (IFT, ultrasound, TENS, short-wave diathermy, LASER), traction and heat. His videos show many of these step by step, with a strong focus on exercises patients can do correctly at home.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call {site.phone.display}</a>
@@ -32,6 +39,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.pra
   <section class="section section--sand">
     <div class="container">
       <div class="stats">
+        <div><strong>{site.clinic.since}</strong><span>clinic opened</span></div>
         <div><strong>{videos.length}</strong><span>free videos on YouTube</span></div>
         <div><strong>{Math.floor(totalViews / 1000)}k+</strong><span>video views</span></div>
         <div><strong>{conditions.length}</strong><span>conditions explained</span></div>
@@ -60,6 +68,11 @@ const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.pra
   .intro { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 860px) { .intro { grid-template-columns: 360px 1fr; } }
   .intro :global(.portrait) { width: 100%; max-width: 360px; justify-self: center; border-radius: 24px 24px 100px 24px; border: 6px solid #fff; box-shadow: var(--shadow); }
+  .creds { margin: 1.4rem 0; padding: 0; display: grid; gap: .7rem; }
+  .creds div { display: grid; gap: .1rem; border-left: 3px solid var(--teal-600); padding-left: .9rem; }
+  @media (min-width: 600px) { .creds div { grid-template-columns: 9rem 1fr; gap: 1rem; } }
+  .creds dt { font-weight: 700; color: var(--teal-900); }
+  .creds dd { margin: 0; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; text-align: center; }
   .stats div { background: #fff; border-radius: var(--radius); padding: 1.3rem 1rem; border: 1px solid var(--line); }
   .stats strong { display: block; font-family: var(--font-display); font-size: 2.2rem; color: var(--teal-700); line-height: 1.1; }

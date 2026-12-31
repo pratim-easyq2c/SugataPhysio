@@ -57,7 +57,7 @@ const ld = {
         <aside>
           <div class="card cta">
             <h2>Book an assessment</h2>
-            <p class="small">{site.practitioner.name}, {site.practitioner.qualification}<br />{site.clinic.street}, Barasat</p>
+            <p class="small">{site.practitioner.name}, {site.practitioner.qualification}<br />{site.clinic.street}, Barasat<br />{site.hoursShort}</p>
             <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call {site.phone.display}</a>
             <a class="btn btn--wa" href={whatsappLink(`Hello, I would like an appointment for ${c.name.toLowerCase()}.`)} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
           </div>

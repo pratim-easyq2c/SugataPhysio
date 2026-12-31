@@ -15,8 +15,8 @@ import { site, whatsappLink, fullAddress } from '../data/site';
         <div class="grid">
           <a class="card big" href={`tel:${site.phone.tel}`}><Icon name="phone" /><span><strong>Call</strong>{site.phone.display}</span></a>
           <a class="card big wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /><span><strong>WhatsApp</strong>Send a message</span></a>
-          <a class="card big" href={site.google.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span><strong>Address</strong>{site.clinic.name}<br />{fullAddress()}</span></a>
-          <div class="card big"><Icon name="clock" /><span><strong>Timings</strong>{site.hoursNote}</span></div>
+          <a class="card big" href={site.google.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /><span><strong>Address</strong>{site.clinic.name}<br />{fullAddress()}<br />{site.clinic.landmark}</span></a>
+          <div class="card big"><Icon name="clock" /><span><strong>Timings</strong>Morning {site.hours.morning}<br />Evening {site.hours.evening}<br /><span class="small muted">Please call or WhatsApp before visiting to fix a time.</span></span></div>
         </div>
         <iframe class="map" src={site.google.embedUrl} title="Map: Rathtala Physiotherapy & Rehabilitation Centre, Barasat" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>

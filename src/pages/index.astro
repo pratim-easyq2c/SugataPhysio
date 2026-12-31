@@ -27,17 +27,18 @@ const treatmentGroups = [
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Physiotherapy & rehabilitation · Barasat</p>
+        <p class="eyebrow">Physiotherapy & rehabilitation · Barasat · Since {site.clinic.since}</p>
         <h1>Move with less pain. Care from a physiotherapist close to home.</h1>
         <p class="lead">
           <strong>{site.practitioner.name}, {site.practitioner.qualification}</strong> treats pain, stiffness and recovery after surgery or illness at
-          {' '}{site.clinic.name}, {site.clinic.street}, Barasat.
+          {' '}{site.clinic.name}, {site.clinic.street}, Barasat, open since {site.clinic.since}.
         </p>
         <div class="btn-row">
           <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call {site.phone.display}</a>
           <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
         </div>
         <ul class="trust">
+          <li><Icon name="home" /><span>Clinic open since <strong>{site.clinic.since}</strong></span></li>
           <li><a href={site.google.mapsUrl} target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><Icon name="star" /></span><strong>{site.google.rating}</strong> on Google <span class="muted">({site.google.reviews} reviews)</span></a></li>
           <li><Icon name="video" /><span><strong>{videos.length}</strong> free exercise videos</span></li>
           <li><Icon name="lang" /><span>বাংলা · हिन्दी · English</span></li>
@@ -116,7 +117,8 @@ const treatmentGroups = [
       <div>
         <p class="eyebrow">Your physiotherapist</p>
         <h2>{site.practitioner.name}, {site.practitioner.qualification}</h2>
-        <p>{site.practitioner.name} is the physiotherapist at {site.clinic.name} in Barasat. He has a Bachelor of Physiotherapy (B.P.T.) and treats patients of all ages, from back and joint pain to rehabilitation after surgery, nerve conditions and breathing problems.</p>
+        <p>{site.practitioner.name} is the consultant physiotherapist at {site.clinic.name} in Barasat, open since {site.clinic.since}. He has a {site.practitioner.degree} from {site.practitioner.university}, and earlier worked as a physiotherapist at {site.practitioner.formerly.join(' and ')}.</p>
+        <p>He treats patients of all ages, from back and joint pain to rehabilitation after surgery, nerve conditions and breathing problems.</p>
         <p>He also teaches. His YouTube channel explains exercises in Bengali and Hindi, so patients can continue their recovery correctly at home.</p>
         <a class="btn btn--light" href={url('/about/')}>More about Sugata <Icon name="arrow" /></a>
       </div>
@@ -129,8 +131,8 @@ const treatmentGroups = [
       <div>
         <p class="eyebrow">Visit the clinic</p>
         <h2>Rathtala Road, Barasat</h2>
-        <p class="addr"><Icon name="pin" /> <span>{site.clinic.name}<br />{fullAddress()}</span></p>
-        <p class="addr"><Icon name="clock" /> <span>{site.hoursNote}</span></p>
+        <p class="addr"><Icon name="pin" /> <span>{site.clinic.name}<br />{fullAddress()}<br /><span class="muted">{site.clinic.landmark}</span></span></p>
+        <p class="addr"><Icon name="clock" /> <span><strong>Morning</strong> {site.hours.morning}<br /><strong>Evening</strong> {site.hours.evening}<br /><span class="muted">Please call or WhatsApp before visiting to fix a time.</span></span></p>
         <div class="btn-row">
           <a class="btn btn--primary" href={`tel:${site.phone.tel}`}><Icon name="phone" /> Call to book</a>
           <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>

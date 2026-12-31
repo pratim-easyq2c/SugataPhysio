@@ -20,6 +20,7 @@ const business = {
     '@type': 'PostalAddress', streetAddress: site.clinic.street, addressLocality: site.clinic.locality,
     addressRegion: site.clinic.state, postalCode: site.clinic.pin, addressCountry: site.clinic.country,
   },
+  foundingDate: String(site.clinic.since),
   areaServed: ['Barasat', 'North 24 Parganas', 'Kolkata'],
   founder: { '@type': 'Person', name: site.practitioner.name, jobTitle: `${site.practitioner.role} (${site.practitioner.qualification})` },
   sameAs: [site.youtube.url],

@@ -7,7 +7,8 @@ const year = new Date().getFullYear();
   <div class="container cols">
     <div>
       <p class="fname">{site.clinic.name}</p>
-      <p>{fullAddress()}</p>
+      <p>{fullAddress()}<br />{site.clinic.landmark}</p>
+      <p>{site.hoursShort}</p>
       <p><a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
       <p><a href={site.youtube.url} target="_blank" rel="noopener">YouTube channel ↗</a> · <a href={site.google.mapsUrl} target="_blank" rel="noopener">Google Maps ↗</a></p>
     </div>
@@ -26,7 +27,7 @@ const year = new Date().getFullYear();
       <p>The information and videos on this website are general education only. They are not a substitute for an assessment, diagnosis or treatment by a qualified health professional. In an emergency, go to the nearest hospital.</p>
     </div>
   </div>
-  <div class="container base">© {year} {site.clinic.name}, Barasat</div>
+  <div class="container base">© {year} {site.clinic.name}, Barasat · Since {site.clinic.since}</div>
 </footer>
 <style>
   .site-footer { background: var(--teal-900); color: #cfe3e1; padding-top: 3rem; font-size: 0.95rem; }

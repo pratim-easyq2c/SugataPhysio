@@ -6,8 +6,11 @@
 export const site = {
   practitioner: {
     name: 'Sugata Adhikary', // O: video disclaimer
-    qualification: 'B.P.T.', // O
-    role: 'Physiotherapist',
+    qualification: 'B.P.T.', // O: video, visiting card
+    role: 'Consultant Physiotherapist', // O: visiting card (2026-12-31)
+    degree: 'Bachelor of Physiotherapy (B.P.T.)',
+    university: 'Rajiv Gandhi University of Health Sciences (RGUHS), Bangalore', // O: card "B.P.T. (RGUHS, Bangalore)"
+    formerly: ["St. Philomena’s Hospital (Bangalore)", 'Sahid Khudiram Bose Hospital (Kolkata)'], // O: card "Ex-Physiotherapist"
   },
   clinic: {
     name: 'Rathtala Physiotherapy & Rehabilitation Centre', // O: video end card
@@ -18,11 +21,16 @@ export const site = {
     state: 'West Bengal',
     pin: '700124',
     country: 'IN',
+    landmark: 'Opposite Binapani High School', // O: visiting card
+    since: 2006, // C: project owner, 2026-12-31
   },
-  phone: { display: '+91 94335 91888', tel: '+919433591888' }, // L: Google Business Profile
+  phone: { display: '+91 94335 91888', tel: '+919433591888' }, // O: visiting card; Google Business Profile
   // ⚠️ UNCONFIRMED that this number is on WhatsApp. See wiki/open-questions.md
   whatsapp: { number: '919433591888', message: 'Hello, I would like to book a physiotherapy appointment.' },
-  hoursNote: 'Please call or WhatsApp before visiting to fix a time.', // hours not yet confirmed
+  // O: visiting card. Days of the week are not printed, so ask visitors to call first.
+  hours: { morning: '6 a.m. – 8 a.m.', evening: '5 p.m. – 7 p.m.' },
+  hoursShort: 'Morning 6–8 a.m. · Evening 5–7 p.m.',
+  hoursNote: 'Open 6–8 a.m. and 5–7 p.m. Please call or WhatsApp before visiting to fix a time.',
   google: {
     rating: 4.7, reviews: 17, asOf: '2026-12-28', // L: Google Business Profile
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rathtala+Physiotherapy+%26+Rehabilitation+Centre+44%2FA+Rathtala+Road+Barasat',

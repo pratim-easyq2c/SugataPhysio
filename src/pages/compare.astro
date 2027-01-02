@@ -1,8 +1,10 @@
 ---
 // Side-by-side comparison of the three design versions (D-007). Not indexed.
-import { versions, vurl } from '../lib/versions';
+// Production builds send visitors to the public home page.
+import { versions, vurl, showDesignPreview } from '../lib/versions';
 import { url } from '../lib/url';
 import { conditions } from '../lib/content';
+if (!showDesignPreview) return Astro.redirect(url('/'));
 const pages = [
   { path: '/', label: 'Home' },
   { path: '/conditions/', label: 'Conditions' },

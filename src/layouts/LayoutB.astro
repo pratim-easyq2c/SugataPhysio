@@ -6,8 +6,7 @@ import VersionSwitch from '../components/shared/VersionSwitch.astro';
 import VideoScripts from '../components/shared/VideoScripts.astro';
 import Icon from '../components/Icon.astro';
 import { site, whatsappLink, fullAddress } from '../data/site';
-import { vurl, pagePath } from '../lib/versions';
-import { url } from '../lib/url';
+import { vurl, pagePath, showDesignPreview } from '../lib/versions';
 
 interface Props { title: string; description: string; ogImage?: string; jsonLd?: Record<string, unknown> }
 const props = Astro.props;
@@ -27,7 +26,7 @@ const year = new Date().getFullYear();
   </head>
   <body>
     <a class="visually-hidden" href="#main">Skip to content</a>
-    <VersionSwitch current="b" />
+    {showDesignPreview && <VersionSwitch current="b" />}
     <header class="mast">
       <div class="wrap mast-in">
         <a class="brand" href={vurl('b', '/')}>

@@ -5,6 +5,10 @@ import { url } from './url';
  * A is the canonical site at the root. B and C are full alternative designs under /b/ and /c/,
  * marked noindex with a canonical link to the matching A page.
  */
+/** Design-review chrome is for local preview only; production builds hide it. */
+export const showDesignPreview = import.meta.env.DEV;
+
+
 export type VersionId = 'a' | 'b' | 'c';
 export const versions: { id: VersionId; name: string; prefix: string; blurb: string }[] = [
   { id: 'a', name: 'Original', prefix: '', blurb: 'Teal and cream, card-based, the first design.' },

@@ -7,10 +7,14 @@ Built with [Astro](https://astro.build) and deployed to GitHub Pages at
 ## Develop
 ```bash
 npm install
-npm run dev       # http://localhost:4321/SugataPhysio/
-npm run build     # outputs dist/
+npm run dev       # http://localhost:4321/SugataPhysio/  (design preview bar is shown)
+npm run check     # type-check the project
+npm run build     # outputs dist/  (public site: design A only, no preview bar)
 npm run preview   # serve the built site
 ```
+
+## Production
+The public site is design **A** at the root. Designs B and C stay in the repo for review (`npm run dev`) and are marked `noindex`. Production builds hide the design-preview bar and send `/compare/` to the home page.
 
 ## Where things are
 | Path | What |
